@@ -1,262 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Penyewa</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #e8efeb, #f4f6f5);
-      padding: 20px;
-    }
-
-    .login-container {
-      width: 100%;
-      max-width: 420px;
-      background: white;
-      padding: 38px 30px;
-      border-radius: 22px;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
-    }
-
-    .logo {
-      width: 70px;
-      height: 70px;
-      background: #e5f2eb;
-      color: #216b4b;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin: 0 auto 20px;
-    }
-
-    h1 {
-      text-align: center;
-      color: #1c382c;
-      font-size: 26px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #7a8780;
-      font-size: 14px;
-      margin-bottom: 30px;
-      line-height: 1.6;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      color: #344b3e;
-      font-weight: 600;
-      margin-bottom: 9px;
-      font-size: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dce5df;
-      border-radius: 12px;
-      outline: none;
-      font-size: 16px;
-      background: #fbfcfb;
-      transition: 0.3s;
-    }
-
-    input:focus {
-      border-color: #287653;
-      box-shadow: 0 0 0 3px rgba(40, 118, 83, 0.10);
-    }
-
-    .password-wrapper {
-      position: relative;
-    }
-
-    .password-wrapper input {
-      padding-right: 50px;
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: none;
-      cursor: pointer;
-      font-size: 19px;
-    }
-
-    .login-button {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      background: #216b4b;
-      color: white;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.3s;
-      margin-top: 8px;
-    }
-
-    .login-button:hover {
-      background: #174f37;
-      transform: translateY(-1px);
-    }
-
-    .login-button:active {
-      transform: scale(0.98);
-    }
-
-    .register-link {
-      text-align: center;
-      margin-top: 24px;
-      color: #7a8780;
-      font-size: 14px;
-    }
-
-    .register-link a {
-      color: #216b4b;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .register-link a:hover {
-      text-decoration: underline;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 12px;
-      color: #a0aaa4;
-    }
-
-    #message {
-      display: none;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 15px;
-      font-size: 14px;
-      text-align: center;
-      background: #fff4e5;
-      color: #8a5a20;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Penyewa</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body {
+    background: #f1f3f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  .card h2 { text-align: center; margin-bottom: 6px; color: #1a1a1a; }
+  .card p.sub { text-align: center; color: #777; font-size: 14px; margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; position: relative; }
+  .form-group label { display: block; font-size: 14px; margin-bottom: 6px; color: #333; font-weight: 500; }
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border .2s;
+  }
+  .form-group input:focus { border-color: #22c55e; }
+  .password-wrap { position: relative; }
+  .password-wrap input { padding-right: 44px; }
+  .eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #888;
+  }
+  .btn-masuk {
+    width: 100%;
+    padding: 13px;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background .2s;
+  }
+  .btn-masuk:hover { background: #16a34a; }
+  .daftar {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #666;
+  }
+  .daftar a { color: #22c55e; text-decoration: none; font-weight: 600; }
+  .daftar a:hover { text-decoration: underline; }
+</style>
 </head>
-
 <body>
 
-  <div class="login-container">
-
-    <div class="logo">🏠</div>
-
-    <h1>Login Penyewa</h1>
-
-    <p class="subtitle">
-      Selamat datang kembali!<br>
-      Silakan masuk ke akun Anda.
-    </p>
-
-    <form id="loginForm">
-
-      <div class="form-group">
-        <label for="phone">Nomor Telepon</label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="Masukkan nomor telepon"
-          autocomplete="tel"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="password">Kata Sandi</label>
-
-        <div class="password-wrapper">
-          <input
-            type="password"
-            id="password"
-            placeholder="Masukkan kata sandi"
-            autocomplete="current-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="toggle-password"
-            id="togglePassword"
-            aria-label="Tampilkan kata sandi"
-          >👁️</button>
-        </div>
-      </div>
-
-      <button type="submit" class="login-button">
-        Masuk
-      </button>
-
-      <div id="message"></div>
-
-    </form>
-
-    <div class="register-link">
-      Belum punya akun?
-      <a href="register.html">Daftar di sini</a>
+<div class="card">
+  <h2>Login Penyewa</h2>
+  <p class="sub">Masuk untuk melanjutkan</p>
+  
+  <form id="loginForm">
+    <div class="form-group">
+      <label for="telepon">Nomor Telepon</label>
+      <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required pattern="[0-9+]*">
     </div>
-
-    <div class="footer">
-      © 2026 Aplikasi Manajemen Kontrakan
+    
+    <div class="form-group">
+      <label for="password">Kata Sandi</label>
+      <div class="password-wrap">
+        <input type="password" id="password" placeholder="Masukkan kata sandi" required>
+        <button type="button" class="eye-btn" id="togglePassword">👁️</button>
+      </div>
     </div>
-
+    
+    <button type="submit" class="btn-masuk">Masuk</button>
+  </form>
+  
+  <div class="daftar">
+    Belum punya akun? <a href="#">Daftar di sini</a>
   </div>
+</div>
 
-  <script>
-    const passwordInput = document.getElementById("password");
-    const togglePassword = document.getElementById("togglePassword");
-    const loginForm = document.getElementById("loginForm");
-    const message = document.getElementById("message");
+<script>
+  const toggle = document.getElementById('togglePassword');
+  const pwd = document.getElementById('password');
+  
+  toggle.addEventListener('click', () => {
+    const show = pwd.type === 'password';
+    pwd.type = show ? 'text' : 'password';
+    toggle.textContent = show ? '🙈' : '👁️';
+  });
 
-    togglePassword.addEventListener("click", function () {
-      if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        togglePassword.textContent = "🙈";
-      } else {
-        passwordInput.type = "password";
-        togglePassword.textContent = "👁️";
-      }
-    });
-
-    loginForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      message.style.display = "block";
-      message.textContent =
-        "Tampilan login berhasil digunakan. Sistem login belum terhubung.";
-    });
-  </script>
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Tombol masuk diklik! Belum tersambung ke backend.');
+  });
+</script>
 
 </body>
 </html>
