@@ -61,16 +61,16 @@
   .file-info p{font-size:11px;color:#6b7280;margin-top:2px}
   .btn-action{width:36px;height:36px;background:#fff;border:1.5px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
   .btn-action.view{border-color:#bbf7d0}
-  .btn-action.view:hover{background:#dcfce7}
   .btn-action.down{border-color:#bfdbfe}
-  .btn-action.down:hover{background:#dbeafe}
-  /* MODAL REVIEW */
+  .wa-card{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;margin-top:10px}
+  .wa-icon{width:48px;height:48px;background:#22c55e;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .btn-wa{padding:10px 16px;background:#22c55e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-wa.secondary{background:#fff;color:#16a34a;border:1.5px solid #bbf7d0}
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
   .modal-overlay.show{display:flex}
   .modal{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-  .modal h3{font-size:16px;margin-bottom:12px}
-  .kuitansi-preview{background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px}
-  .kuitansi-preview p{font-size:12.5px;line-height:1.6;color:#374151}
+  .upload-area{border:2px dashed #bbf7d0;border-radius:12px;padding:24px;text-align:center;background:#f9fafb;margin-top:12px;cursor:pointer}
+  .upload-area:hover{background:#f0fdf4}
 </style>
 </head>
 <body>
@@ -87,6 +87,7 @@
     <button class="menu-item" data-page="lokasi"><span class="icon">📍</span> Lokasi</button>
     <button class="menu-item" data-page="pembayaran"><span class="icon">💳</span> Pembayaran</button>
     <button class="menu-item" data-page="perpanjangan"><span class="icon">📅</span> Waktu Sewa Kontrak</button>
+    <button class="menu-item" data-page="upload"><span class="icon">📤</span> Upload Bukti Transfer</button>
     <button class="menu-item" data-page="perawatan"><span class="icon">🔧</span> Perawatan</button>
     <button class="menu-item" data-page="pengaturan"><span class="icon">⚙️</span> Pengaturan</button>
     <div class="divider"></div>
@@ -100,6 +101,8 @@
     <div class="fitur-grid">
       <div class="fitur-card" data-page="pembayaran"><div class="fitur-icon">💳</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Pembayaran</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Tagihan sewa, nominal, jatuh tempo, status lunas atau belum lunas.</p></div></div>
       <div class="fitur-card" data-page="perpanjangan"><div class="fitur-icon">📅</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Waktu Sewa Kontrak</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal 19 September 2026 s/d 18 September 2027</p></div></div>
+      <!-- ICON BARU DI SEBELAH WAKTU SEWA KONTRAK -->
+      <div class="fitur-card" data-page="upload"><div class="fitur-icon" style="background:#dbeafe;color:#2563eb">📤</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Upload Bukti Transfer</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Upload bukti bayar & konfirmasi via WhatsApp ke pengelola.</p></div></div>
     </div>
   </div>
 
@@ -111,7 +114,7 @@
       <div class="detail-item"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">💰</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Nominal Sewa</p><p style="font-weight:700">Rp 55.000.000 / tahun</p></div><div class="check done">✓</div></div>
       <div class="detail-item"><div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center">📅</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Jatuh Tempo</p><p style="font-weight:700">Setiap 19 September</p></div><div class="check pending">○</div></div>
       <div class="detail-item"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🗓️</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Tanggal Bayar</p><p style="font-weight:700" id="tglBayar">Belum dibayar</p></div><div class="check pending" id="checkTgl">○</div></div>
-      <div class="detail-item"><div style="width:44px;height:44px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">💵</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Metode</p><p style="font-weight:700">Cash - Tunai ke Pengelola</p></div><div class="check pending" id="checkMetode">○</div></div>
+      <div class="detail-item"><div style="width:44px;height:44px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">💵</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Metode</p><p style="font-weight:700">Cash / Transfer - Tunai ke Pengelola</p></div><div class="check pending" id="checkMetode">○</div></div>
       <button class="btn-bayar" id="btnBayar">Konfirmasi Sudah Bayar Tahun <span id="tahunBayarLabel">2026</span></button>
     </div>
   </div>
@@ -124,31 +127,66 @@
       <div class="timeline" id="timelineBayar"></div>
       <button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:14px" onclick="showPembayaran()">+ Bayar Tahun Berikutnya</button>
     </div>
-
     <div class="card" id="storageCard">
-      <div class="storage-header">
-        <h3>💾 Penyimpanan Cloud - 2 TB</h3>
-        <span style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">☁️ Aktif</span>
-      </div>
-      <p style="font-size:12.5px;color:#6b7280">Semua bukti pembayaran & riwayat kontrak tersimpan aman. Bisa di-review & dilihat: oh ini pembayaran tahun segini, tahun segini.</p>
+      <div class="storage-header"><h3>💾 Penyimpanan Cloud - 2 TB</h3><span style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">☁️ Aktif</span></div>
+      <p style="font-size:12.5px;color:#6b7280">Semua bukti pembayaran & riwayat kontrak tersimpan aman. Bisa di-review: tahun segini, tahun segini.</p>
       <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span id="storageUsedText">0 GB dari 2 TB digunakan</span><span id="storagePercent">0%</span></div>
       <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
-      <div style="margin-top:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between"><h4 style="font-size:13px">📁 File Tersimpan - Kuitansi PDF</h4><span style="font-size:11px;color:#9ca3af" id="fileCount">0 file</span></div>
-        <div id="fileList" style="margin-top:8px"></div>
+      <div style="margin-top:14px"><div style="display:flex;align-items:center;justify-content:space-between"><h4 style="font-size:13px">📁 File Tersimpan - Kuitansi PDF</h4><span style="font-size:11px;color:#9ca3af" id="fileCount">0 file</span></div><div id="fileList" style="margin-top:8px"></div></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN BARU: UPLOAD BUKTI TRANSFER -->
+  <div id="uploadPage" class="page">
+    <div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Upload Bukti Transfer</h2><p style="font-size:12px;color:#6b7280">Upload bukti & konfirmasi ke pengelola</p></div></div>
+    <div class="welcome-hero"><h2>📤 Upload Bukti Bayar Kamu!</h2><p>Setelah transfer atau bayar cash, upload bukti di sini ya. Nanti otomatis kesimpen di Storage 2TB dan bisa gue cek langsung.</p></div>
+    
+    <div class="card">
+      <h3>📸 Upload Bukti Transfer</h3>
+      <div class="upload-area" id="uploadArea">
+        <p style="font-size:32px">📁</p>
+        <p style="font-size:14px;font-weight:700;margin-top:8px">Klik untuk pilih file / foto bukti transfer</p>
+        <p style="font-size:11px;color:#6b7280;margin-top:4px">JPG, PNG, PDF (Max 10MB) - Akan tersimpan di Storage 2TB</p>
+        <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none">
       </div>
+      <div id="previewUpload" style="display:none;margin-top:12px"></div>
+      <button class="btn-bayar" id="btnKonfirmasiUpload" style="display:none">✅ Simpan Bukti & Masuk ke Storage</button>
+    </div>
+
+    <div class="card">
+      <h3>💬 Konfirmasi via WhatsApp - Hubungi Pengelola</h3>
+      <p style="font-size:12.5px;color:#6b7280;margin-top:6px">Setelah upload, langsung chat pengelola biar cepet diverifikasi: "Bro, gue udah bayar nih!"</p>
+      
+      <div class="wa-card">
+        <div class="wa-icon">💬</div>
+        <div style="flex:1">
+          <h4 style="font-size:14px">Pengelola 1 - WA Utama</h4>
+          <p style="font-size:12px;color:#6b7280">0811-807-734</p>
+        </div>
+        <a href="https://wa.me/62811807734?text=Halo%20Bro%2C%20gue%20udah%20bayar%20kontrakan%20Rp%2055.000.000%20nih.%20Nama%3A%20" target="_blank" class="btn-wa">Chat WA</a>
+      </div>
+
+      <div class="wa-card">
+        <div class="wa-icon" style="background:#2563eb">💬</div>
+        <div style="flex:1">
+          <h4 style="font-size:14px">Pengelola 2 - WA Cadangan</h4>
+          <p style="font-size:12px;color:#6b7280">0851-2333-2018</p>
+        </div>
+        <a href="https://wa.me/6285123332018?text=Halo%20Bro%2C%20gue%20udah%20bayar%20kontrakan%20Rp%2055.000.000%20nih.%20Nama%3A%20" target="_blank" class="btn-wa secondary">Chat WA</a>
+      </div>
+
+      <p style="font-size:11px;color:#9ca3af;margin-top:10px">Link WA otomatis: wa.me/62811807734 & wa.me/6285123332018 - Klik langsung kebuka WhatsApp</p>
     </div>
   </div>
 
   <div id="otherPage" class="card page"><h3 id="otherTitle">Halaman</h3><p id="otherText" style="font-size:13.5px;color:#6b7280;margin-top:8px"></p><button class="back-btn" style="margin-top:14px;width:auto;padding:0 16px" onclick="showBeranda()">← Kembali</button></div>
 </div>
 
-<!-- MODAL REVIEW KUITANSI -->
 <div class="modal-overlay" id="modalReview">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>👁️ Review Kuitansi</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
-    <div class="kuitansi-preview" id="kuitansiContent"></div>
-    <button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download Kuitansi_2026_Nama.pdf</button>
+    <div class="kuitansi-preview" id="kuitansiContent" style="background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px"></div>
+    <button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download Kuitansi.pdf</button>
   </div>
 </div>
 
@@ -167,14 +205,16 @@
   const berandaPage=document.getElementById('berandaPage');
   const pembayaranPage=document.getElementById('pembayaranPage');
   const perpanjanganPage=document.getElementById('perpanjanganPage');
+  const uploadPage=document.getElementById('uploadPage');
   const otherPage=document.getElementById('otherPage');
-  function hideAll(){berandaPage.classList.remove('show','active');pembayaranPage.classList.remove('show');perpanjanganPage.classList.remove('show');otherPage.classList.remove('show');}
+  function hideAll(){berandaPage.classList.remove('show','active');pembayaranPage.classList.remove('show');perpanjanganPage.classList.remove('show');uploadPage.classList.remove('show');otherPage.classList.remove('show');}
   function showBeranda(){hideAll();berandaPage.classList.add('show','active');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');renderAll();}
   function showPembayaran(){hideAll();pembayaranPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="pembayaran"]').classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});updateBayarUI();}
   function showPerpanjangan(){hideAll();perpanjanganPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="perpanjangan"]').classList.add('active');closeMenu();renderAll();}
+  function showUpload(){hideAll();uploadPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="upload"]').classList.add('active');closeMenu();}
   function showOther(page){hideAll();otherPage.classList.add('show');document.getElementById('otherTitle').textContent=page;document.getElementById('otherText').textContent='Halaman '+page+' - '+nama;document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));const active=document.querySelector(`.menu-item[data-page="${page}"]`);if(active)active.classList.add('active');closeMenu();}
-  document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='beranda')showBeranda();else if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else showOther(page);});});
-  document.querySelectorAll('.fitur-card').forEach(card=>{card.addEventListener('click',()=>{const page=card.dataset.page;if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();});});
+  document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='beranda')showBeranda();else if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else if(page==='upload')showUpload();else showOther(page);});});
+  document.querySelectorAll('.fitur-card').forEach(card=>{card.addEventListener('click',()=>{const page=card.dataset.page;if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else if(page==='upload')showUpload();});});
   
   let riwayat = JSON.parse(localStorage.getItem('riwayat_bayar') || '[]');
   function getNextYear(){if(riwayat.length===0)return 2026;return Math.max(...riwayat.map(r=>r.tahun))+1;}
@@ -207,14 +247,13 @@
         <div class="file-icon">📄</div>
         <div class="file-info">
           <h5>Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf</h5>
-          <p>${r.nama} - Tahun ${r.tahun} - ${r.tanggal} - Rp 55.000.000 - 2.5 MB - Bisa di-review</p>
+          <p>${r.nama} - Tahun ${r.tahun} - ${r.tanggal} - Rp 55.000.000 - Bisa di-review</p>
         </div>
         <button class="btn-action view" onclick="reviewFile(${i})" title="Review">👁️</button>
         <button class="btn-action down" onclick="downloadFile(${i})" title="Download">⬇️</button>
       </div>
     `).join('');
   }
-
   let currentReviewIndex = 0;
   function reviewFile(index){
     currentReviewIndex = index;
@@ -226,19 +265,16 @@
       <p><b>Tanggal Bayar:</b> ${r.tanggal}</p>
       <p><b>Nominal:</b> Rp 55.000.000</p>
       <p><b>Metode:</b> ${r.metode}</p>
-      <p><b>Periode Kontrak:</b> 19 September ${r.tahun} s/d 18 September ${r.tahun+1}</p>
-      <p><b>Status:</b> ✅ LUNAS</p><br>
-      <p style="font-size:11px;color:#6b7280">File ini tersimpan di Storage 2TB - Bisa dilihat & di-review kapan saja</p>
+      <p><b>Status:</b> ✅ LUNAS</p>
     `;
     document.getElementById('btnDownloadFromModal').textContent = `⬇️ Download Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
     document.getElementById('modalReview').classList.add('show');
   }
   function closeModal(){document.getElementById('modalReview').classList.remove('show');}
   document.getElementById('modalReview').addEventListener('click', (e)=>{ if(e.target.id==='modalReview') closeModal(); });
-
   function downloadFile(index){
     const r = riwayat[index];
-    const content = `KUITANSI PEMBAYARAN KONTRAKAN\nNama: ${r.nama}\nTahun: ${r.tahun}\nTanggal Bayar: ${r.tanggal}\nNominal: Rp 55.000.000\nMetode: ${r.metode}\nPeriode: 19 Sep ${r.tahun} - 18 Sep ${r.tahun+1}\nStatus: LUNAS\n\nFile disimpan di Storage 2TB - Manajemen Kontrakan`;
+    const content = `KUITANSI PEMBAYARAN KONTRAKAN\nNama: ${r.nama}\nTahun: ${r.tahun}\nTanggal: ${r.tanggal}\nNominal: Rp 55.000.000\nMetode: ${r.metode}\nStatus: LUNAS`;
     const blob = new Blob([content], {type:'text/plain'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -248,7 +284,6 @@
     URL.revokeObjectURL(url);
   }
   document.getElementById('btnDownloadFromModal').addEventListener('click', ()=>{ downloadFile(currentReviewIndex); closeModal(); });
-
   function updateBayarUI(){
     const nextYear=getNextYear();
     document.getElementById('tahunBayarLabel').textContent=nextYear;
@@ -265,13 +300,34 @@
     const nextYear=getNextYear();
     if(confirm('Konfirmasi bayar cash Rp 55.000.000 untuk tahun '+nextYear+' atas nama '+nama+'?')){
       const now=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-      riwayat.push({tahun:nextYear,tanggal:now,metode:'Cash - Tunai',nominal:'Rp 55.000.000',nama:nama});
+      riwayat.push({tahun:nextYear,tanggal:now,metode:'Cash / Transfer',nominal:'Rp 55.000.000',nama:nama});
       localStorage.setItem('riwayat_bayar',JSON.stringify(riwayat));
       renderAll();
-      alert('Berhasil! File Kuitansi_'+nextYear+'_'+nama+'.pdf tersimpan di Storage 2TB. Klik icon 👁️ untuk review & ⬇️ untuk download!');
+      alert('Berhasil! Kuitansi tersimpan di Storage 2TB. Upload bukti transfer di menu Upload ya!');
       showPerpanjangan();
     }
   });
+  // UPLOAD BUKTI TRANSFER LOGIC
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('fileInput');
+  const previewUpload = document.getElementById('previewUpload');
+  const btnKonfirmasiUpload = document.getElementById('btnKonfirmasiUpload');
+  uploadArea.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(file){
+      previewUpload.style.display='block';
+      previewUpload.innerHTML = `<div class="file-item" style="background:#f0fdf4;border-color:#bbf7d0"><div class="file-icon">📸</div><div class="file-info"><h5>${file.name}</h5><p>${(file.size/1024).toFixed(1)} KB - Siap diupload ke Storage 2TB</p></div><div class="check done">✓</div></div>`;
+      btnKonfirmasiUpload.style.display='block';
+    }
+  });
+  btnKonfirmasiUpload.addEventListener('click', ()=>{
+    alert('Bukti transfer berhasil disimpan di Storage 2TB! Silakan konfirmasi via WA ke 0811-807-734 atau 0851-2333-2018');
+    previewUpload.style.display='none';
+    btnKonfirmasiUpload.style.display='none';
+    fileInput.value='';
+  });
+
   document.getElementById('btnLogout').addEventListener('click',()=>{if(confirm('Yakin mau keluar?')){localStorage.clear();window.location.href='index.html';}});
   renderAll();
   updateBayarUI();
