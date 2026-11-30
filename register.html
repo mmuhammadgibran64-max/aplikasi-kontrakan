@@ -5,120 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Penyewa - Kontrakan</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-  body{min-height:100vh;background:radial-gradient(circle at top left,#dcfce7,#f1f3f5 40%),radial-gradient(circle at bottom right,#bbf7d0,#f1f3f5 40%);display:flex;align-items:center;justify-content:center;padding:24px 16px}
-  .wrapper{width:100%;max-width:440px}
-  .header{text-align:center;margin-bottom:18px}
-  .logo{width:56px;height:56px;background:#22c55e;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:16px;font-size:28px;box-shadow:0 8px 20px rgba(34,197,94,.3)}
-  .header h1{margin-top:12px;font-size:22px;font-weight:700;color:#111;line-height:1.2}
-  .header h1 span{color:#16a34a}
-  .card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:28px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.08);border:1px solid #fff}
-  .form-group{margin-bottom:16px}
-  .form-group label{font-size:13px;font-weight:600;color:#374151;margin-bottom:7px;display:block}
-  .form-group label .wajib{color:#ef4444}
-  .input-box{position:relative}
-  .input-box input,.input-box textarea{width:100%;padding:13px 14px 13px 42px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14.5px;outline:none;transition:.2s;background:#f9fafb;color:#111}
-  .input-box textarea{padding:12px 14px 12px 42px;min-height:88px;resize:vertical}
-  .input-box input:focus,.input-box textarea:focus{background:#fff;border-color:#22c55e;box-shadow:0 0 0 4px #dcfce7}
-  .input-icon{position:absolute;left:13px;top:14px;font-size:16px;color:#9ca3af;pointer-events:none}
-  .textarea-icon{top:14px}
-  .password-wrap input{padding-right:42px}
-  .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#9ca3af}
-  .error{font-size:12px;color:#ef4444;margin-top:6px;display:none}
-  .error.show{display:block}
-  .input-box.invalid input,.input-box.invalid textarea{border-color:#ef4444;background:#fef2f2}
-  .btn-daftar{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 10px 20px rgba(34,197,94,.3);transition:.2s}
-  .btn-daftar:hover{transform:translateY(-1px)}
-  .btn-daftar:active{transform:scale(.98)}
-  .nav-login{text-align:center;margin-top:18px;font-size:13.5px;color:#6b7280}
-  .nav-login a{color:#16a34a;font-weight:700;text-decoration:none}
-  .alert{padding:12px 14px;border-radius:10px;font-size:13.5px;margin-bottom:16px;display:none}
-  .alert.sukses{background:#dcfce7;color:#166534;border:1px solid #bbf7d0;display:block}
-  .alert.gagal{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;display:block}
-</style>
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}body{min-height:100vh;background:radial-gradient(circle at top left,#dcfce7,#f1f3f5 40%),radial-gradient(circle at bottom right,#bbf7d0,#f1f3f5 40%);display:flex;align-items:center;justify-content:center;padding:24px 16px}.wrapper{width:100%;max-width:440px}.header{text-align:center;margin-bottom:18px}.logo{width:56px;height:56px;background:#22c55e;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:16px;font-size:28px;box-shadow:0 8px 20px rgba(34,197,94,.3)}.header h1{margin-top:12px;font-size:22px;font-weight:700;color:#111}.header h1 span{color:#16a34a}.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:28px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.08);border:1px solid #fff}.form-group{margin-bottom:16px}.form-group label{font-size:13px;font-weight:600;color:#374151;margin-bottom:7px;display:block}.form-group label .wajib{color:#ef4444}.input-box{position:relative}.input-box input,.input-box textarea{width:100%;padding:13px 14px 13px 42px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14.5px;outline:none;transition:.2s;background:#f9fafb;color:#111}.input-box textarea{padding:12px 14px 12px 42px;min-height:88px;resize:vertical}.input-box input:focus,.input-box textarea:focus{background:#fff;border-color:#22c55e;box-shadow:0 0 0 4px #dcfce7}.input-icon{position:absolute;left:13px;top:14px;font-size:16px;color:#9ca3af;pointer-events:none}.password-wrap input{padding-right:42px}.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px}.error{font-size:12px;color:#ef4444;margin-top:6px;display:none}.error.show{display:block}.input-box.invalid input,.input-box.invalid textarea{border-color:#ef4444;background:#fef2f2}.btn-daftar{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 10px 20px rgba(34,197,94,.3)}.nav-login{text-align:center;margin-top:18px;font-size:13.5px;color:#6b7280}.nav-login a{color:#16a34a;font-weight:700;text-decoration:none}.alert{padding:12px 14px;border-radius:10px;font-size:13.5px;margin-bottom:16px;display:none}</style>
 </head>
 <body>
 <div class="wrapper">
-  <div class="header">
-    <div class="logo">🏠</div>
-    <h1>Selamat Datang di <span>Kontrakan</span></h1>
-  </div>
+  <div class="header"><div class="logo">🏠</div><h1>Selamat Datang di <span>Kontrakan</span></h1></div>
   <div class="card">
     <div id="alertBox" class="alert" style="display:none"></div>
     <form id="registerForm" novalidate>
-      <div class="form-group">
-        <label>Nama Lengkap sesuai KTP <span class="wajib">*</span></label>
-        <div class="input-box" id="box-nama"><span class="input-icon">👤</span><input type="text" id="nama" placeholder="Contoh: Budi Santoso" required></div>
-        <div class="error" id="err-nama">Nama wajib diisi sesuai KTP</div>
-      </div>
-      <div class="form-group">
-        <label>Nomor Telepon <span class="wajib">*</span></label>
-        <div class="input-box" id="box-telepon"><span class="input-icon">📱</span><input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required></div>
-        <div class="error" id="err-telepon">Masukkan nomor HP aktif (10-13 digit)</div>
-      </div>
-      <div class="form-group">
-        <label>Domisili <span class="wajib">*</span></label>
-        <div class="input-box" id="box-domisili"><span class="input-icon textarea-icon">📍</span><textarea id="domisili" placeholder="Alamat domisili saat ini" required></textarea></div>
-        <div class="error" id="err-domisili">Domisili wajib diisi</div>
-      </div>
-      <div class="form-group">
-        <label>Kata Sandi <span class="wajib">*</span></label>
-        <div class="input-box password-wrap" id="box-password"><span class="input-icon">🔒</span><input type="password" id="password" placeholder="Minimal 6 karakter" required><button type="button" class="eye-btn" data-target="password">👁️</button></div>
-        <div class="error" id="err-password">Kata sandi minimal 6 karakter</div>
-      </div>
-      <div class="form-group">
-        <label>Konfirmasi Kata Sandi <span class="wajib">*</span></label>
-        <div class="input-box password-wrap" id="box-konfirmasi"><span class="input-icon">🔒</span><input type="password" id="konfirmasi" placeholder="Ulangi kata sandi" required><button type="button" class="eye-btn" data-target="konfirmasi">👁️</button></div>
-        <div class="error" id="err-konfirmasi">Kata sandi tidak cocok</div>
-      </div>
-      <button type="submit" class="btn-daftar" id="btnDaftar">Daftar</button>
+      <div class="form-group"><label>Nama Lengkap sesuai KTP <span class="wajib">*</span></label><div class="input-box" id="box-nama"><span class="input-icon">👤</span><input type="text" id="nama" placeholder="Contoh: Budi Santoso" required></div><div class="error" id="err-nama">Nama wajib diisi</div></div>
+      <div class="form-group"><label>Nomor Telepon <span class="wajib">*</span></label><div class="input-box" id="box-telepon"><span class="input-icon">📱</span><input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required></div><div class="error" id="err-telepon">Nomor HP 10-13 digit</div></div>
+      <div class="form-group"><label>Domisili <span class="wajib">*</span></label><div class="input-box" id="box-domisili"><span class="input-icon" style="top:14px">📍</span><textarea id="domisili" placeholder="Alamat domisili saat ini" required></textarea></div><div class="error" id="err-domisili">Domisili wajib diisi</div></div>
+      <div class="form-group"><label>Kata Sandi <span class="wajib">*</span></label><div class="input-box password-wrap" id="box-password"><span class="input-icon">🔒</span><input type="password" id="password" placeholder="Minimal 6 karakter" required><button type="button" class="eye-btn" data-target="password">👁️</button></div><div class="error" id="err-password">Minimal 6 karakter</div></div>
+      <div class="form-group"><label>Konfirmasi Kata Sandi <span class="wajib">*</span></label><div class="input-box password-wrap" id="box-konfirmasi"><span class="input-icon">🔒</span><input type="password" id="konfirmasi" placeholder="Ulangi kata sandi" required><button type="button" class="eye-btn" data-target="konfirmasi">👁️</button></div><div class="error" id="err-konfirmasi">Kata sandi tidak cocok</div></div>
+      <button type="submit" class="btn-daftar">Daftar</button>
     </form>
     <div class="nav-login">Sudah punya akun? <a href="index.html">Masuk di sini</a></div>
   </div>
 </div>
 <script>
-  document.querySelectorAll('.eye-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const id = btn.getAttribute('data-target');
-      const input = document.getElementById(id);
-      const isPass = input.type === 'password';
-      input.type = isPass ? 'text' : 'password';
-      btn.textContent = isPass ? '🙈' : '👁️';
-    });
-  });
-  const form = document.getElementById('registerForm');
-  const alertBox = document.getElementById('alertBox');
-  function showError(boxId, errId, show){
-    document.getElementById(boxId).classList.toggle('invalid', show);
-    document.getElementById(errId).classList.toggle('show', show);
-  }
-  function showAlert(type, msg){
-    alertBox.className = 'alert ' + type;
-    alertBox.style.display = 'block';
-    alertBox.textContent = msg;
-  }
-  form.addEventListener('submit', (e)=>{
-    e.preventDefault();
-    alertBox.style.display = 'none';
-    let valid = true;
-    const nama = document.getElementById('nama').value.trim();
-    const telepon = document.getElementById('telepon').value.trim();
-    const domisili = document.getElementById('domisili').value.trim();
-    const password = document.getElementById('password').value;
-    const konfirmasi = document.getElementById('konfirmasi').value;
-    if(nama.length < 3){ showError('box-nama','err-nama',true); valid=false; } else { showError('box-nama','err-nama',false); }
-    const phoneRegex = /^[0-9]{10,13}$/;
-    if(!phoneRegex.test(telepon)){ showError('box-telepon','err-telepon',true); valid=false; } else { showError('box-telepon','err-telepon',false); }
-    if(domisili.length < 5){ showError('box-domisili','err-domisili',true); valid=false; } else { showError('box-domisili','err-domisili',false); }
-    if(password.length < 6){ showError('box-password','err-password',true); valid=false; } else { showError('box-password','err-password',false); }
-    if(konfirmasi !== password || konfirmasi === ''){ showError('box-konfirmasi','err-konfirmasi',true); valid=false; } else { showError('box-konfirmasi','err-konfirmasi',false); }
-    if(!valid){
-      showAlert('gagal','Lengkapi data dengan benar. Periksa kembali kolom yang ditandai.');
-      return;
-    }
-    showAlert('sukses','Data valid! Siap dihubungkan ke Google Apps Script. (Belum disimpan karena belum terhubung backend)');
-  });
+  document.querySelectorAll('.eye-btn').forEach(btn=>{btn.addEventListener('click',()=>{const id=btn.getAttribute('data-target');const input=document.getElementById(id);const isPass=input.type==='password';input.type=isPass?'text':'password';btn.textContent=isPass?'🙈':'👁️';});});
+  const form=document.getElementById('registerForm');const alertBox=document.getElementById('alertBox');function showError(boxId,errId,show){document.getElementById(boxId).classList.toggle('invalid',show);document.getElementById(errId).classList.toggle('show',show);}
+  form.addEventListener('submit',(e)=>{e.preventDefault();let valid=true;const nama=document.getElementById('nama').value.trim();const telepon=document.getElementById('telepon').value.trim();const domisili=document.getElementById('domisili').value.trim();const password=document.getElementById('password').value;const konfirmasi=document.getElementById('konfirmasi').value;if(nama.length<3){showError('box-nama','err-nama',true);valid=false;}else{showError('box-nama','err-nama',false);}if(!/^[0-9]{10,13}$/.test(telepon)){showError('box-telepon','err-telepon',true);valid=false;}else{showError('box-telepon','err-telepon',false);}if(domisili.length<5){showError('box-domisili','err-domisili',true);valid=false;}else{showError('box-domisili','err-domisili',false);}if(password.length<6){showError('box-password','err-password',true);valid=false;}else{showError('box-password','err-password',false);}if(konfirmasi!==password||!konfirmasi){showError('box-konfirmasi','err-konfirmasi',true);valid=false;}else{showError('box-konfirmasi','err-konfirmasi',false);}if(!valid){alertBox.style.display='block';alertBox.style.background='#fee2e2';alertBox.style.color='#991b1b';alertBox.textContent='Lengkapi data dengan benar!';return;}localStorage.setItem('penyewa_nama',nama);localStorage.setItem('penyewa_telp',telepon);localStorage.setItem('penyewa_domisili',domisili);window.location.href='dashboard.html';});
 </script>
 </body>
 </html>
