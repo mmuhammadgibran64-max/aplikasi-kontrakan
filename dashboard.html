@@ -47,7 +47,6 @@
   .fitur-icon{width:48px;height:48px;background:#dcfce7;color:#16a34a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
   .fitur-text h4{font-size:14.5px;font-weight:700;color:#111}
   .fitur-text p{font-size:12.5px;color:#6b7280;margin-top:4px;line-height:1.5}
-  /* HALAMAN PEMBAYARAN DI DALAM DASHBOARD */
   .pembayaran-page{display:none}
   .pembayaran-page.show{display:block}
   .beranda-page.show{display:block}
@@ -76,22 +75,13 @@
 </style>
 </head>
 <body>
-
 <header class="header">
-  <div class="header-left">
-    <div class="logo">🏠</div>
-    <div class="app-text"><h1>Manajemen Kontrakan</h1><p>Halo, <span id="sapaNama">Penyewa</span></p></div>
-  </div>
+  <div class="header-left"><div class="logo">🏠</div><div class="app-text"><h1>Manajemen Kontrakan</h1><p>Halo, <span id="sapaNama">Penyewa</span></p></div></div>
   <button class="hamburger" id="btnHamburger">☰</button>
 </header>
-
 <div class="overlay" id="overlay"></div>
-
 <aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <div class="user"><div class="avatar" id="avatarInit">P</div><div><h4 id="menuNama">Penyewa</h4><p style="font-size:12px;color:#6b7280">Penyewa Aktif</p></div></div>
-    <button class="close-btn" id="btnClose">✕</button>
-  </div>
+  <div class="sidebar-head"><div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="avatarInit">P</div><div><h4 id="menuNama">Penyewa</h4><p style="font-size:12px;color:#6b7280">Penyewa Aktif</p></div></div><button class="close-btn" id="btnClose">✕</button></div>
   <div class="menu-list">
     <button class="menu-item active" data-page="beranda"><span class="icon">🏠</span> Beranda</button>
     <button class="menu-item" data-page="profil"><span class="icon">👤</span> Profil Saya</button>
@@ -104,51 +94,22 @@
     <button class="menu-item logout" id="btnLogout"><span class="icon">🚪</span> Keluar (Logout)</button>
   </div>
 </aside>
-
 <div class="container">
-  <!-- BERANDA PAGE -->
   <div id="berandaPage" class="beranda-page active">
-    <div class="welcome-hero">
-      <h2>Selamat datang di Dashboard Kami! 👋</h2>
-      <p>Selamat datang di aplikasi Manajemen Kontrakan. Di sini Anda dapat melihat informasi kontrakan, pembayaran, perpanjangan masa sewa, serta melaporkan perawatan atau kerusakan.</p>
-    </div>
-    <div class="card">
-      <h3>📢 Informasi & Ketentuan Pembayaran</h3>
-      <ul class="list-ketentuan">
-        <li>• Mohon melakukan pembayaran kontrakan tepat waktu sesuai tanggal yang telah ditentukan.</li>
-        <li>• Harap tidak menunda pembayaran atau membiarkan tunggakan menumpuk.</li>
-        <li>• Pembayaran kontrakan wajib diselesaikan sesuai kesepakatan sewa.</li>
-        <li>• Silakan periksa rincian dan status pembayaran Anda melalui menu Pembayaran.</li>
-        <li>• Apabila mengalami kendala pembayaran, silakan menghubungi pengelola kontrakan.</li>
-      </ul>
-    </div>
+    <div class="welcome-hero"><h2>Selamat datang di Dashboard Kami! 👋</h2><p>Selamat datang di aplikasi Manajemen Kontrakan. Di sini Anda dapat melihat informasi kontrakan, pembayaran, perpanjangan masa sewa, serta melaporkan perawatan atau kerusakan.</p></div>
+    <div class="card"><h3>📢 Informasi & Ketentuan Pembayaran</h3><ul class="list-ketentuan"><li>• Mohon melakukan pembayaran kontrakan tepat waktu sesuai tanggal yang telah ditentukan.</li><li>• Harap tidak menunda pembayaran atau membiarkan tunggakan menumpuk.</li><li>• Pembayaran kontrakan wajib diselesaikan sesuai kesepakatan sewa.</li><li>• Silakan periksa rincian dan status pembayaran Anda melalui menu Pembayaran.</li><li>• Apabila mengalami kendala pembayaran, silakan menghubungi pengelola kontrakan.</li></ul></div>
     <div class="fitur-grid">
-      <div class="fitur-card" data-page="pembayaran">
-        <div class="fitur-icon">💳</div>
-        <div class="fitur-text"><h4>Pembayaran</h4><p>Tagihan sewa, nominal, jatuh tempo, status lunas atau belum lunas.</p></div>
-      </div>
-      <div class="fitur-card" data-page="perpanjangan">
-        <div class="fitur-icon">📅</div>
-        <div class="fitur-text"><h4>Waktu Sewa Kontrak</h4><p>Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal 19 September 2026 s/d 18 September 2027</p></div>
-      </div>
+      <div class="fitur-card" data-page="pembayaran"><div class="fitur-icon">💳</div><div class="fitur-text"><h4>Pembayaran</h4><p>Tagihan sewa, nominal, jatuh tempo, status lunas atau belum lunas.</p></div></div>
+      <div class="fitur-card" data-page="perpanjangan"><div class="fitur-icon">📅</div><div class="fitur-text"><h4>Waktu Sewa Kontrak</h4><p>Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal 19 September 2026 s/d 18 September 2027</p></div></div>
     </div>
   </div>
-
-  <!-- PEMBAYARAN PAGE DI DALAM DASHBOARD - SATU FILE -->
   <div id="pembayaranPage" class="pembayaran-page">
-    <div class="back-bar">
-      <button class="back-btn" id="backToBeranda">←</button>
-      <div><h2 style="font-size:16px">Pembayaran Kontrakan</h2><p style="font-size:12px;color:#6b7280">Kelola tagihan sewa Anda</p></div>
-    </div>
-    <div class="welcome-hero">
-      <h2>Yuk, Bayar Tepat Waktu! 🏠✨</h2>
-      <p>Terima kasih telah menjadi bagian dari keluarga besar Manajemen Kontrakan. Dengan membayar sewa tepat waktu, Anda membantu kami menjaga kenyamanan dan kebersihan lingkungan kontrakan untuk semua penghuni. Hunian nyaman, hati pun tenang!</p>
-      <div class="motivasi">💡 <b>Tips:</b> Bayar sebelum tanggal jatuh tempo agar terhindar dari denda dan tetap nyaman tinggal tanpa khawatir.</div>
-    </div>
+    <div class="back-bar"><button class="back-btn" id="backToBeranda">←</button><div><h2 style="font-size:16px">Pembayaran Kontrakan</h2><p style="font-size:12px;color:#6b7280">Kelola tagihan sewa Anda</p></div></div>
+    <div class="welcome-hero"><h2>Yuk, Bayar Tepat Waktu! 🏠✨</h2><p>Terima kasih telah menjadi bagian dari keluarga besar Manajemen Kontrakan. Dengan membayar sewa tepat waktu, Anda membantu kami menjaga kenyamanan dan kebersihan lingkungan kontrakan untuk semua penghuni. Hunian nyaman, hati pun tenang!</p><div class="motivasi">💡 <b>Tips:</b> Bayar sebelum tanggal jatuh tempo agar terhindar dari denda dan tetap nyaman tinggal tanpa khawatir.</div></div>
     <div class="card">
       <h3>💳 Rincian Tagihan <span id="statusBadge" class="status-badge status-belum" style="margin-left:auto">Belum Lunas</span></h3>
       <div class="detail-grid">
-        <div class="detail-item"><div class="detail-icon icon-green">💰</div><div class="detail-text"><h4>Nominal Sewa</h4><p>Rp 800.000 / bulan</p></div><div class="check done">✓</div></div>
+        <div class="detail-item"><div class="detail-icon icon-green">💰</div><div class="detail-text"><h4>Nominal Sewa</h4><p>Rp 55.000.000</p></div><div class="check done">✓</div></div>
         <div class="detail-item"><div class="detail-icon icon-blue">📅</div><div class="detail-text"><h4>Jatuh Tempo</h4><p>Setiap tanggal 19</p></div><div class="check pending">○</div></div>
         <div class="detail-item"><div class="detail-icon icon-yellow">🗓️</div><div class="detail-text"><h4>Tanggal Bayar</h4><p id="tglBayar">Belum dibayar</p></div><div class="check pending" id="checkTgl">○</div></div>
         <div class="detail-item"><div class="detail-icon icon-gray">💵</div><div class="detail-text"><h4>Metode Pembayaran</h4><p>Cash - Tunai ke Pengelola</p></div><div class="check pending" id="checkMetode">○</div></div>
@@ -158,120 +119,38 @@
       <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:10px">Pembayaran cash harap konfirmasi ke pengelola kontrakan</p>
     </div>
   </div>
-
-  <!-- HALAMAN LAIN SIMPLE -->
-  <div id="otherPage" class="card" style="display:none;margin-top:18px">
-    <h3 id="otherTitle">Halaman</h3>
-    <p id="otherText" style="font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.6"></p>
-    <button class="back-btn" style="margin-top:14px;width:auto;padding:0 16px" id="backFromOther">← Kembali ke Beranda</button>
-  </div>
+  <div id="otherPage" class="card" style="display:none;margin-top:18px"><h3 id="otherTitle">Halaman</h3><p id="otherText" style="font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.6"></p><button class="back-btn" style="margin-top:14px;width:auto;padding:0 16px" id="backFromOther">← Kembali ke Beranda</button></div>
 </div>
-
 <script>
-  const sidebar=document.getElementById('sidebar');
-  const overlay=document.getElementById('overlay');
+  const sidebar=document.getElementById('sidebar');const overlay=document.getElementById('overlay');
   function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');}
   function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');}
   document.getElementById('btnHamburger').addEventListener('click',openMenu);
   document.getElementById('btnClose').addEventListener('click',closeMenu);
   overlay.addEventListener('click',closeMenu);
-
   const nama=localStorage.getItem('penyewa_nama')||'Penyewa';
   document.getElementById('sapaNama').textContent=nama;
   document.getElementById('menuNama').textContent=nama;
   document.getElementById('avatarInit').textContent=nama.charAt(0).toUpperCase();
-
   const berandaPage=document.getElementById('berandaPage');
   const pembayaranPage=document.getElementById('pembayaranPage');
   const otherPage=document.getElementById('otherPage');
-
-  function showBeranda(){
-    berandaPage.classList.add('active');
-    berandaPage.style.display='block';
-    pembayaranPage.classList.remove('show');
-    pembayaranPage.style.display='none';
-    otherPage.style.display='none';
-    document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
-    document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');
-  }
-
-  function showPembayaran(){
-    berandaPage.classList.remove('active');
-    berandaPage.style.display='none';
-    otherPage.style.display='none';
-    pembayaranPage.classList.add('show');
-    pembayaranPage.style.display='block';
-    document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
-    document.querySelector('.menu-item[data-page="pembayaran"]').classList.add('active');
-    closeMenu();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-
-  function showOther(page){
-    berandaPage.style.display='none';
-    berandaPage.classList.remove('active');
-    pembayaranPage.style.display='none';
-    otherPage.style.display='block';
-    const titles={profil:'Profil Saya',lokasi:'Lokasi',perpanjangan:'Waktu Sewa Kontrak',perawatan:'Perawatan',pengaturan:'Pengaturan'};
-    document.getElementById('otherTitle').textContent=titles[page]||page;
-    const texts={profil:'Nama: '+nama, lokasi:'Informasi lokasi kontrakan', perpanjangan:'Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal 19 September 2026 s/d 18 September 2027', perawatan:'Laporan perawatan', pengaturan:'Pengaturan akun'};
-    document.getElementById('otherText').textContent=texts[page]||'';
-    document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
-    const active=document.querySelector(`.menu-item[data-page="${page}"]`);
-    if(active) active.classList.add('active');
-    closeMenu();
-  }
-
-  document.querySelectorAll('.menu-item').forEach(item=>{
-    item.addEventListener('click',()=>{
-      const page=item.dataset.page;
-      if(page==='beranda') showBeranda();
-      else if(page==='pembayaran') showPembayaran();
-      else showOther(page);
-    });
-  });
-
-  document.querySelectorAll('.fitur-card').forEach(card=>{
-    card.addEventListener('click',()=>{
-      const page=card.dataset.page;
-      if(page==='pembayaran') showPembayaran();
-      else showOther(page);
-    });
-  });
-
+  function showBeranda(){berandaPage.classList.add('active');berandaPage.style.display='block';pembayaranPage.classList.remove('show');pembayaranPage.style.display='none';otherPage.style.display='none';document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');}
+  function showPembayaran(){berandaPage.classList.remove('active');berandaPage.style.display='none';otherPage.style.display='none';pembayaranPage.classList.add('show');pembayaranPage.style.display='block';document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="pembayaran"]').classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});}
+  function showOther(page){berandaPage.style.display='none';berandaPage.classList.remove('active');pembayaranPage.style.display='none';otherPage.style.display='block';const titles={profil:'Profil Saya',lokasi:'Lokasi',perpanjangan:'Waktu Sewa Kontrak',perawatan:'Perawatan',pengaturan:'Pengaturan'};document.getElementById('otherTitle').textContent=titles[page]||page;const texts={profil:'Nama: '+nama,lokasi:'Informasi lokasi kontrakan',perpanjangan:'Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal 19 September 2026 s/d 18 September 2027',perawatan:'Laporan perawatan',pengaturan:'Pengaturan akun'};document.getElementById('otherText').textContent=texts[page]||'';document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));const active=document.querySelector(`.menu-item[data-page="${page}"]`);if(active)active.classList.add('active');closeMenu();}
+  document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='beranda')showBeranda();else if(page==='pembayaran')showPembayaran();else showOther(page);});});
+  document.querySelectorAll('.fitur-card').forEach(card=>{card.addEventListener('click',()=>{const page=card.dataset.page;if(page==='pembayaran')showPembayaran();else showOther(page);});});
   document.getElementById('backToBeranda').addEventListener('click',showBeranda);
   document.getElementById('backFromOther').addEventListener('click',showBeranda);
-
-  // LOGIC PEMBAYARAN CHECKLIST
   let sudahBayar=localStorage.getItem('sudah_bayar')==='true';
   const statusBadge=document.getElementById('statusBadge');
   const tglBayarEl=document.getElementById('tglBayar');
   const checkTgl=document.getElementById('checkTgl');
   const checkMetode=document.getElementById('checkMetode');
   const btnBayar=document.getElementById('btnBayar');
-  function updateBayarUI(){
-    if(sudahBayar){
-      statusBadge.textContent='✓ Lunas';
-      statusBadge.className='status-badge status-lunas';
-      const tanggal=localStorage.getItem('tgl_bayar')||new Date().toLocaleDateString('id-ID');
-      tglBayarEl.textContent=tanggal;
-      checkTgl.textContent='✓';checkTgl.className='check done';
-      checkMetode.textContent='✓';checkMetode.className='check done';
-      btnBayar.textContent='Sudah Lunas - Terima Kasih!';btnBayar.style.background='#9ca3af';btnBayar.disabled=true;
-    }
-  }
+  function updateBayarUI(){if(sudahBayar){statusBadge.textContent='✓ Lunas';statusBadge.className='status-badge status-lunas';const tanggal=localStorage.getItem('tgl_bayar')||new Date().toLocaleDateString('id-ID');tglBayarEl.textContent=tanggal;checkTgl.textContent='✓';checkTgl.className='check done';checkMetode.textContent='✓';checkMetode.className='check done';btnBayar.textContent='Sudah Lunas - Terima Kasih!';btnBayar.style.background='#9ca3af';btnBayar.disabled=true;}}
   updateBayarUI();
-  btnBayar.addEventListener('click',()=>{
-    if(confirm('Konfirmasi bahwa Anda sudah membayar cash ke pengelola?')){
-      const now=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-      localStorage.setItem('sudah_bayar','true');
-      localStorage.setItem('tgl_bayar',now);
-      sudahBayar=true;
-      updateBayarUI();
-      alert('Terima kasih '+nama+'! Pembayaran akan diverifikasi pengelola.');
-    }
-  });
-
+  btnBayar.addEventListener('click',()=>{if(confirm('Konfirmasi bahwa Anda sudah membayar cash ke pengelola?')){const now=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});localStorage.setItem('sudah_bayar','true');localStorage.setItem('tgl_bayar',now);sudahBayar=true;updateBayarUI();alert('Terima kasih '+nama+'! Pembayaran akan diverifikasi pengelola.');}});
   document.getElementById('btnLogout').addEventListener('click',()=>{if(confirm('Yakin mau keluar?')){localStorage.clear();window.location.href='index.html';}});
 </script>
 </body>
