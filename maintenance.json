@@ -1,4 +1,4 @@
 {
-  "maintenance": false,
-  "message": "Aplikasi sedang diperbarui. Silakan kembali beberapa saat lagi."
+  "maintenance": true,
+  "message": "Aplikasi sedang dalam proses maintenance. Kami sedang melakukan pembaruan sistem. Silakan kembali lagi nanti. Terima kasih atas kesabaran Anda."
 }
