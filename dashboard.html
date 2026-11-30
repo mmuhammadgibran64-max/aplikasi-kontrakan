@@ -48,10 +48,29 @@
   .check.done{background:#22c55e;border-color:#22c55e;color:#fff}
   .check.pending{background:#f3f4f6;color:#9ca3af}
   .btn-bayar{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;margin-top:16px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3)}
-  .btn-reset{width:100%;padding:12px;background:#fff;color:#ef4444;border:1.5px solid #fecaca;border-radius:12px;font-size:13px;font-weight:600;margin-top:10px;cursor:pointer}
   .timeline{margin-top:14px;display:grid;gap:10px}
   .year-card{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1.5px solid #f3f4f6;background:#fff}
   .year-card.lunas{border-color:#bbf7d0;background:#f0fdf4}
+  .storage-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .storage-bar{width:100%;height:8px;background:#f3f4f6;border-radius:10px;overflow:hidden;margin:10px 0}
+  .storage-fill{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:10px;transition:.5s}
+  .file-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f3f4f6;border-radius:10px;margin-top:8px;background:#f9fafb}
+  .file-icon{width:40px;height:40px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .file-info{flex:1}
+  .file-info h5{font-size:13px;font-weight:700}
+  .file-info p{font-size:11px;color:#6b7280;margin-top:2px}
+  .btn-action{width:36px;height:36px;background:#fff;border:1.5px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
+  .btn-action.view{border-color:#bbf7d0}
+  .btn-action.view:hover{background:#dcfce7}
+  .btn-action.down{border-color:#bfdbfe}
+  .btn-action.down:hover{background:#dbeafe}
+  /* MODAL REVIEW */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .modal-overlay.show{display:flex}
+  .modal{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .modal h3{font-size:16px;margin-bottom:12px}
+  .kuitansi-preview{background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px}
+  .kuitansi-preview p{font-size:12.5px;line-height:1.6;color:#374151}
 </style>
 </head>
 <body>
@@ -101,15 +120,36 @@
     <div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Waktu Sewa Kontrak</h2><p style="font-size:12px;color:#6b7280">Riwayat pembayaran tahunan</p></div></div>
     <div class="card"><h3>📄 Detail Kontrak</h3><p style="font-size:13.5px;line-height:1.6;color:#374151">Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal <b>19 September 2026 s/d 18 September 2027</b>. Perpanjangan dilakukan setiap tahun.</p></div>
     <div class="card">
-      <h3>🕒 Riwayat Pembayaran - Orang ini dibayar tanggal segini:</h3>
+      <h3>🕒 Riwayat Pembayaran</h3>
       <div class="timeline" id="timelineBayar"></div>
-      <!-- TOMBOL RESET TEST - HAPUS DATA COBA-COBA -->
-      <button class="btn-reset" id="btnReset">🗑️ Hapus Data Test (Kosongkan Lagi)</button>
-      <button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:10px" onclick="showPembayaran()">+ Bayar Tahun Berikutnya</button>
+      <button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:14px" onclick="showPembayaran()">+ Bayar Tahun Berikutnya</button>
+    </div>
+
+    <div class="card" id="storageCard">
+      <div class="storage-header">
+        <h3>💾 Penyimpanan Cloud - 2 TB</h3>
+        <span style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">☁️ Aktif</span>
+      </div>
+      <p style="font-size:12.5px;color:#6b7280">Semua bukti pembayaran & riwayat kontrak tersimpan aman. Bisa di-review & dilihat: oh ini pembayaran tahun segini, tahun segini.</p>
+      <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span id="storageUsedText">0 GB dari 2 TB digunakan</span><span id="storagePercent">0%</span></div>
+      <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
+      <div style="margin-top:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between"><h4 style="font-size:13px">📁 File Tersimpan - Kuitansi PDF</h4><span style="font-size:11px;color:#9ca3af" id="fileCount">0 file</span></div>
+        <div id="fileList" style="margin-top:8px"></div>
+      </div>
     </div>
   </div>
 
   <div id="otherPage" class="card page"><h3 id="otherTitle">Halaman</h3><p id="otherText" style="font-size:13.5px;color:#6b7280;margin-top:8px"></p><button class="back-btn" style="margin-top:14px;width:auto;padding:0 16px" onclick="showBeranda()">← Kembali</button></div>
+</div>
+
+<!-- MODAL REVIEW KUITANSI -->
+<div class="modal-overlay" id="modalReview">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>👁️ Review Kuitansi</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+    <div class="kuitansi-preview" id="kuitansiContent"></div>
+    <button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download Kuitansi_2026_Nama.pdf</button>
+  </div>
 </div>
 
 <script>
@@ -129,59 +169,112 @@
   const perpanjanganPage=document.getElementById('perpanjanganPage');
   const otherPage=document.getElementById('otherPage');
   function hideAll(){berandaPage.classList.remove('show','active');pembayaranPage.classList.remove('show');perpanjanganPage.classList.remove('show');otherPage.classList.remove('show');}
-  function showBeranda(){hideAll();berandaPage.classList.add('show','active');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');renderTimeline();}
+  function showBeranda(){hideAll();berandaPage.classList.add('show','active');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');renderAll();}
   function showPembayaran(){hideAll();pembayaranPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="pembayaran"]').classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});updateBayarUI();}
-  function showPerpanjangan(){hideAll();perpanjanganPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="perpanjangan"]').classList.add('active');closeMenu();renderTimeline();}
+  function showPerpanjangan(){hideAll();perpanjanganPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="perpanjangan"]').classList.add('active');closeMenu();renderAll();}
   function showOther(page){hideAll();otherPage.classList.add('show');document.getElementById('otherTitle').textContent=page;document.getElementById('otherText').textContent='Halaman '+page+' - '+nama;document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));const active=document.querySelector(`.menu-item[data-page="${page}"]`);if(active)active.classList.add('active');closeMenu();}
   document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='beranda')showBeranda();else if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else showOther(page);});});
   document.querySelectorAll('.fitur-card').forEach(card=>{card.addEventListener('click',()=>{const page=card.dataset.page;if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();});});
+  
   let riwayat = JSON.parse(localStorage.getItem('riwayat_bayar') || '[]');
   function getNextYear(){if(riwayat.length===0)return 2026;return Math.max(...riwayat.map(r=>r.tahun))+1;}
+  
+  function renderAll(){renderTimeline();renderStorage();}
   function renderTimeline(){
     const container=document.getElementById('timelineBayar');
-    if(riwayat.length===0){container.innerHTML='<p style="font-size:13px;color:#9ca3af">Belum ada pembayaran. Riwayat kosong. Setiap ada orang yang mau bayar, masuknya ke sini di Detail Kontrak.</p>';return;}
-    container.innerHTML=riwayat.sort((a,b)=>a.tahun-b.tahun).map(r=>`<div class="year-card lunas"><div style="width:40px;height:40px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">✅</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${r.tahun} - LUNAS</h4><p style="font-size:12px;color:#6b7280">Dibayar pada: ${r.tanggal} | Metode: ${r.metode} | Rp 55.000.000</p></div><div class="check done">✓</div></div>`).join('')+`<div class="year-card" style="border-style:dashed"><div style="width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">⏳</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${getNextYear()} - Belum Bayar</h4><p style="font-size:12px;color:#6b7280">Akan jatuh tempo 19 September ${getNextYear()}</p></div><div class="check pending">○</div></div>`;
+    if(riwayat.length===0){container.innerHTML='<p style="font-size:13px;color:#9ca3af">Belum ada pembayaran. Riwayat kosong. Setiap ada orang yang bayar, masuk ke sini.</p>';return;}
+    container.innerHTML=riwayat.sort((a,b)=>a.tahun-b.tahun).map(r=>`<div class="year-card lunas"><div style="width:40px;height:40px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">✅</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${r.tahun} - LUNAS - ${r.nama}</h4><p style="font-size:12px;color:#6b7280">Dibayar pada: ${r.tanggal} | ${r.metode} | Rp 55.000.000</p></div><div class="check done">✓</div></div>`).join('')+`<div class="year-card" style="border-style:dashed"><div style="width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">⏳</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${getNextYear()} - Belum Bayar</h4><p style="font-size:12px;color:#6b7280">Akan jatuh tempo 19 September ${getNextYear()}</p></div><div class="check pending">○</div></div>`;
   }
+  function renderStorage(){
+    const fileList=document.getElementById('fileList');
+    const storageUsedText=document.getElementById('storageUsedText');
+    const storageFill=document.getElementById('storageFill');
+    const storagePercent=document.getElementById('storagePercent');
+    const fileCount=document.getElementById('fileCount');
+    const usedMB = riwayat.length * 2.5;
+    const usedGB = (usedMB / 1024).toFixed(2);
+    const percent = ((usedMB / (2*1024*1024)) * 100).toFixed(4);
+    storageUsedText.textContent = `${usedGB} GB dari 2 TB digunakan`;
+    storagePercent.textContent = `${percent}%`;
+    storageFill.style.width = `${Math.max(0.5, percent*100)}%`;
+    fileCount.textContent = `${riwayat.length} file`;
+    if(riwayat.length===0){
+      fileList.innerHTML = `<div style="padding:20px;text-align:center;border:1.5px dashed #e5e7eb;border-radius:10px;margin-top:8px"><p style="font-size:24px">📂</p><p style="font-size:13px;color:#9ca3af;margin-top:6px">Penyimpanan kosong</p><p style="font-size:11px;color:#9ca3af">File Kuitansi_2026_Nama.pdf akan muncul di sini setelah pembayaran</p></div>`;
+      return;
+    }
+    fileList.innerHTML = riwayat.sort((a,b)=>b.tahun-a.tahun).map((r,i)=>`
+      <div class="file-item">
+        <div class="file-icon">📄</div>
+        <div class="file-info">
+          <h5>Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf</h5>
+          <p>${r.nama} - Tahun ${r.tahun} - ${r.tanggal} - Rp 55.000.000 - 2.5 MB - Bisa di-review</p>
+        </div>
+        <button class="btn-action view" onclick="reviewFile(${i})" title="Review">👁️</button>
+        <button class="btn-action down" onclick="downloadFile(${i})" title="Download">⬇️</button>
+      </div>
+    `).join('');
+  }
+
+  let currentReviewIndex = 0;
+  function reviewFile(index){
+    currentReviewIndex = index;
+    const r = riwayat[index];
+    document.getElementById('kuitansiContent').innerHTML = `
+      <p><b>📄 KUITANSI PEMBAYARAN KONTRAKAN</b></p><br>
+      <p><b>Nama Penyewa:</b> ${r.nama}</p>
+      <p><b>Tahun Sewa:</b> ${r.tahun}</p>
+      <p><b>Tanggal Bayar:</b> ${r.tanggal}</p>
+      <p><b>Nominal:</b> Rp 55.000.000</p>
+      <p><b>Metode:</b> ${r.metode}</p>
+      <p><b>Periode Kontrak:</b> 19 September ${r.tahun} s/d 18 September ${r.tahun+1}</p>
+      <p><b>Status:</b> ✅ LUNAS</p><br>
+      <p style="font-size:11px;color:#6b7280">File ini tersimpan di Storage 2TB - Bisa dilihat & di-review kapan saja</p>
+    `;
+    document.getElementById('btnDownloadFromModal').textContent = `⬇️ Download Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
+    document.getElementById('modalReview').classList.add('show');
+  }
+  function closeModal(){document.getElementById('modalReview').classList.remove('show');}
+  document.getElementById('modalReview').addEventListener('click', (e)=>{ if(e.target.id==='modalReview') closeModal(); });
+
+  function downloadFile(index){
+    const r = riwayat[index];
+    const content = `KUITANSI PEMBAYARAN KONTRAKAN\nNama: ${r.nama}\nTahun: ${r.tahun}\nTanggal Bayar: ${r.tanggal}\nNominal: Rp 55.000.000\nMetode: ${r.metode}\nPeriode: 19 Sep ${r.tahun} - 18 Sep ${r.tahun+1}\nStatus: LUNAS\n\nFile disimpan di Storage 2TB - Manajemen Kontrakan`;
+    const blob = new Blob([content], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('btnDownloadFromModal').addEventListener('click', ()=>{ downloadFile(currentReviewIndex); closeModal(); });
+
   function updateBayarUI(){
     const nextYear=getNextYear();
     document.getElementById('tahunBayarLabel').textContent=nextYear;
-    const sudahBayarTahunIni=riwayat.some(r=>r.tahun===nextYear);
     const statusBadge=document.getElementById('statusBadge');
     const tglBayarEl=document.getElementById('tglBayar');
     const checkTgl=document.getElementById('checkTgl');
     const checkMetode=document.getElementById('checkMetode');
     const btnBayar=document.getElementById('btnBayar');
-    if(sudahBayarTahunIni){
-      const data=riwayat.find(r=>r.tahun===nextYear);
-      statusBadge.textContent='✓ Lunas '+nextYear;statusBadge.className='status-badge status-lunas';
-      tglBayarEl.textContent=data.tanggal;checkTgl.textContent='✓';checkTgl.className='check done';checkMetode.textContent='✓';checkMetode.className='check done';
-      btnBayar.textContent='Sudah Lunas Tahun '+nextYear;btnBayar.disabled=true;btnBayar.style.background='#9ca3af';
-    } else {
-      statusBadge.textContent='Belum Lunas '+nextYear;statusBadge.className='status-badge status-belum';
-      tglBayarEl.textContent='Belum dibayar';checkTgl.textContent='○';checkTgl.className='check pending';checkMetode.textContent='○';checkMetode.className='check pending';
-      btnBayar.disabled=false;btnBayar.style.background='';btnBayar.textContent='Konfirmasi Sudah Bayar Tahun '+nextYear;
-    }
+    statusBadge.textContent='Belum Lunas '+nextYear;statusBadge.className='status-badge status-belum';
+    tglBayarEl.textContent='Belum dibayar';checkTgl.textContent='○';checkTgl.className='check pending';checkMetode.textContent='○';checkMetode.className='check pending';
+    btnBayar.disabled=false;btnBayar.style.background='';btnBayar.textContent='Konfirmasi Sudah Bayar Tahun '+nextYear;
   }
   document.getElementById('btnBayar').addEventListener('click',()=>{
     const nextYear=getNextYear();
-    if(confirm('Konfirmasi bayar cash Rp 55.000.000 untuk tahun '+nextYear+'?')){
+    if(confirm('Konfirmasi bayar cash Rp 55.000.000 untuk tahun '+nextYear+' atas nama '+nama+'?')){
       const now=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-      riwayat.push({tahun:nextYear,tanggal:now,metode:'Cash - Tunai',nominal:'Rp 55.000.000'});
+      riwayat.push({tahun:nextYear,tanggal:now,metode:'Cash - Tunai',nominal:'Rp 55.000.000',nama:nama});
       localStorage.setItem('riwayat_bayar',JSON.stringify(riwayat));
-      updateBayarUI();renderTimeline();alert('Terima kasih! Pembayaran tahun '+nextYear+' tercatat di Waktu Sewa Kontrak.');showPerpanjangan();
-    }
-  });
-  // TOMBOL HAPUS DATA TEST
-  document.getElementById('btnReset').addEventListener('click',()=>{
-    if(confirm('Hapus semua data test pembayaran? Riwayat akan jadi kosong lagi.')){
-      localStorage.removeItem('riwayat_bayar');
-      riwayat=[];
-      renderTimeline();updateBayarUI();
-      alert('Data test berhasil dihapus. Riwayat sekarang kosong lagi. Sistem tetap sama, tidak ada yang dihapus.');
+      renderAll();
+      alert('Berhasil! File Kuitansi_'+nextYear+'_'+nama+'.pdf tersimpan di Storage 2TB. Klik icon 👁️ untuk review & ⬇️ untuk download!');
+      showPerpanjangan();
     }
   });
   document.getElementById('btnLogout').addEventListener('click',()=>{if(confirm('Yakin mau keluar?')){localStorage.clear();window.location.href='index.html';}});
-  renderTimeline();updateBayarUI();
+  renderAll();
+  updateBayarUI();
 </script>
 </body>
 </html>
