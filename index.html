@@ -3,42 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kontrakan - Login Penyewa</title>
+<title>Login Penyewa - Kontrakan</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-  body{
-    min-height:100vh;
-    background: radial-gradient(circle at top left, #dcfce7, #f1f3f5 40%),
-                radial-gradient(circle at bottom right, #bbf7d0, #f1f3f5 40%);
-    display:flex;align-items:center;justify-content:center;padding:20px;
-  }
-  .wrapper{width:100%;max-width:400px}
+  body{min-height:100vh;background:radial-gradient(circle at top left,#dcfce7,#f1f3f5 40%),radial-gradient(circle at bottom right,#bbf7d0,#f1f3f5 40%);display:flex;align-items:center;justify-content:center;padding:20px}
+  .wrapper{width:100%;max-width:380px}
   .header{text-align:center;margin-bottom:20px}
-  .logo{
-    width:56px;height:56px;background:#22c55e;color:white;
-    display:inline-flex;align-items:center;justify-content:center;
-    border-radius:16px;font-size:28px;box-shadow:0 8px 20px rgba(34,197,94,.3)
-  }
-  .header h1{margin-top:14px;font-size:22px;font-weight:700;color:#111}
-  .card{
-    background:rgba(255,255,255,.9);backdrop-filter: blur(10px);
-    padding:28px;border-radius:20px;
-    box-shadow:0 20px 40px rgba(0,0,0,.08);border:1px solid white
-  }
+  .logo{width:56px;height:56px;background:#22c55e;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:16px;font-size:28px;box-shadow:0 8px 20px rgba(34,197,94,.3)}
+  .header h1{margin-top:12px;font-size:22px;font-weight:700;color:#111}
+  .card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:28px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.08);border:1px solid #fff}
   .form-group{margin-bottom:16px}
   .form-group label{font-size:13px;font-weight:600;color:#374151;margin-bottom:7px;display:block}
   .input-box{position:relative}
-  .input-box input{
-    width:100%;padding:13px 14px 13px 42px;
-    border:1.5px solid #e5e7eb;border-radius:12px;
-    font-size:14.5px;outline:none;transition:.2s;background:#f9fafb
-  }
+  .input-box input{width:100%;padding:13px 14px 13px 42px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14.5px;outline:none;background:#f9fafb;transition:.2s}
   .input-box input:focus{background:#fff;border-color:#22c55e;box-shadow:0 0 0 4px #dcfce7}
   .input-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;color:#9ca3af}
   .password-wrap input{padding-right:42px}
-  .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#9ca3af}
-  .btn-masuk{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 10px 20px rgba(34,197,94,.3)}
+  .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px}
+  .btn-masuk{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;box-shadow:0 10px 20px rgba(34,197,94,.3);transition:.2s}
+  .btn-masuk:hover{transform:translateY(-1px)}
+  .btn-masuk:active{transform:scale(.98)}
   .daftar{text-align:center;margin-top:18px;font-size:13.5px;color:#6b7280}
   .daftar a{color:#16a34a;font-weight:700;text-decoration:none}
 </style>
@@ -50,31 +35,41 @@
     <h1>Selamat Datang di Kontrakan</h1>
   </div>
   <div class="card">
-    <form>
+    <form id="loginForm">
       <div class="form-group">
         <label>Nama</label>
-        <div class="input-box"><span class="input-icon">👤</span><input type="text" placeholder="Masukkan nama lengkap" required></div>
+        <div class="input-box"><span class="input-icon">👤</span><input type="text" id="nama" placeholder="Masukkan nama lengkap" required></div>
       </div>
       <div class="form-group">
         <label>Nomor Telepon</label>
-        <div class="input-box"><span class="input-icon">📱</span><input type="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div class="input-box"><span class="input-icon">📱</span><input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required></div>
       </div>
       <div class="form-group">
         <label>Kata Sandi</label>
         <div class="input-box password-wrap"><span class="input-icon">🔒</span><input type="password" id="password" placeholder="Masukkan kata sandi" required><button type="button" class="eye-btn" id="togglePassword">👁️</button></div>
       </div>
-      <button type="submit" class="btn-masuk">Masuk Sekarang</button>
+      <button type="submit" class="btn-masuk">Masuk</button>
     </form>
-    <div class="daftar">Belum punya akun? <a href="#">Daftar di sini</a></div>
+    <div class="daftar">Belum punya akun? <a href="register.html">Daftar di sini</a></div>
   </div>
 </div>
 <script>
-  const toggle=document.getElementById('togglePassword');
-  const pwd=document.getElementById('password');
-  toggle.addEventListener('click',()=>{
-    const s=pwd.type==='password';
-    pwd.type=s?'text':'password';
-    toggle.textContent=s?'🙈':'👁️';
+  document.getElementById('togglePassword').addEventListener('click', function(){
+    const pwd = document.getElementById('password');
+    const isPass = pwd.type === 'password';
+    pwd.type = isPass ? 'text' : 'password';
+    this.textContent = isPass ? '🙈' : '👁️';
+  });
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nama = document.getElementById('nama').value.trim();
+    const telp = document.getElementById('telepon').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if(!nama || !telp || !pass){
+      alert('Lengkapi semua data dulu bro!');
+      return;
+    }
+    alert('Login berhasil (simulasi)!\nNama: '+nama+'\nNomor: '+telp);
   });
 </script>
 </body>
