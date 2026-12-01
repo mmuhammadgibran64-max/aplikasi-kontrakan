@@ -478,4 +478,56 @@ let totalMB = 245;
 if(sizeText.toLowerCase().includes('gb')){ totalMB = parseFloat(sizeText) * 1024; } else { totalMB = parseFloat(sizeText) || 245; }
 const fiturText = document.getElementById('inputFitur').value || "12 fitur";
 const fiturCount = fiturText.split(',').length || 5;
-const duration = Math.max(3000, Math.min(200
+const duration = Math.max(3000, Math.min(20000, totalMB * 25 + fiturCount * 600));
+document.getElementById('btnDownloadUpdate').style.display='none';
+document.getElementById('downloadProgressArea').style.display='block';
+let progress = 0;
+const interval = 60;
+const step = 100 / (duration / interval);
+const timer = setInterval(()=>{
+progress += step;
+if(progress >= 100){ progress = 100; clearInterval(timer); document.getElementById('downloadProgressArea').style.display='none'; document.getElementById('downloadDoneArea').style.display='block'; }
+document.getElementById('downloadFill').style.width = progress + '%';
+document.getElementById('downloadPercent').textContent = Math.floor(progress) + '%';
+document.getElementById('downloadedSize').textContent = `${(totalMB * progress/100).toFixed(1)} MB dari ${totalMB} MB (${sizeText})`;
+document.getElementById('downloadStatus').textContent = progress < 30 ? 'Mendownload fitur lokasi Jl. Tiner 2...' : progress < 60 ? 'Mendownload info pengelola pasal...' : progress < 90 ? 'Mendownload profil kapus & storage 2TB...' : 'Menyelesaikan update...';
+document.getElementById('downloadSpeed').textContent = `${(totalMB/8).toFixed(1)} MB/s`;
+document.getElementById('downloadDetail').textContent = `⏳ Loading ${fiturCount} fitur (${sizeText}) - ${Math.floor(progress)}% - Makin banyak fitur & besar file makin lama loadingnya, ngikutin MB/GB`;
+}, interval);
+}
+function simpanUpdateBaru(){
+const versi = document.getElementById('inputVersi').value || 'v2.2.0';
+const size = document.getElementById('inputSize').value || '300 MB';
+const fitur = document.getElementById('inputFitur').value || 'Fitur baru dari admin - Lokasi Jl. Tiner 2 No.27';
+document.getElementById('updateVersionText').textContent = versi + ' - Update Baru dari Admin';
+document.getElementById('updateSizeText').textContent = size + ' • Update Admin • ' + fitur.split(',').length + ' Fitur';
+document.getElementById('updateChangelog').innerHTML = `<li>✨ ${fitur}</li>`;
+document.getElementById('btnDownloadUpdate').textContent = `📥 Download Update (${size}) - Klik untuk download & loading ${size}`;
+document.getElementById('btnDownloadUpdate').style.display='block';
+document.getElementById('downloadProgressArea').style.display='none';
+document.getElementById('downloadDoneArea').style.display='none';
+alert(`✅ Update ${versi} (${size}) berhasil dimasukkan ke website kita sendiri!\n\nFitur: ${fitur}\n\nNanti ketika orang download, sistem akan loading sesuai ${size} - Makin besar file (MB/GB) makin lama, fitur banyak loading lama!`);
+}
+function copyAlamat(){
+const alamat = "Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31 Kelurahan Kayu Putih, Kecamatan Pulo Gadung, Jakarta Timur";
+navigator.clipboard.writeText(alamat).then(()=>{alert('Alamat berhasil di-copy: '+alamat);});
+}
+document.getElementById('btnLogout').addEventListener('click',()=>{
+if(confirm('Yakin mau keluar? Nanti data di Profil Saya akan KAPUS. Pas login lagi baru ada lagi.')){
+localStorage.removeItem('penyewa_nama');
+localStorage.removeItem('penyewa_telp');
+localStorage.removeItem('penyewa_domisili');
+localStorage.removeItem('register_nama');
+localStorage.removeItem('register_telp');
+localStorage.removeItem('register_domisili');
+localStorage.removeItem('riwayat_bayar');
+window.location.href='index.html';
+}
+});
+renderAll();
+updateBayarUI();
+showProfil();
+setTimeout(()=>{showBeranda();},100);
+</script>
+</body>
+</html>
