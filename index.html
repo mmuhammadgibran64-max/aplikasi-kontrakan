@@ -3,154 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Manajemen Kontrakan</title>
+<title>Maintenance - Manajemen Kontrakan</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
   body{min-height:100vh;background:#f1f3f5;display:flex;align-items:center;justify-content:center;padding:16px}
-  .card{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+  .card{width:100%;max-width:400px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center}
   .logo{width:56px;height:56px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:28px;margin:0 auto;box-shadow:0 8px 20px rgba(34,197,94,.3)}
-  h1{font-size:20px;font-weight:700;text-align:center;margin-top:14px;color:#111}
-  p.sub{font-size:12.5px;color:#6b7280;text-align:center;margin-top:6px;line-height:1.5}
-  .field{margin-top:16px}
-  .field label{font-size:12.5px;font-weight:600;color:#374151;display:block;margin-bottom:6px}
-  .input-wrap{position:relative;display:flex;align-items:center;border:1.5px solid #e5e7eb;border-radius:12px;background:#f9fafb;padding:0 12px;transition:.2s}
-  .input-wrap:focus-within{border-color:#22c55e;background:#fff;box-shadow:0 0 0 3px #dcfce7}
-  .input-wrap input{flex:1;border:none;background:transparent;padding:12px 8px;font-size:13.5px;outline:none;color:#111}
-  .input-wrap .icon{font-size:16px;color:#9ca3af}
-  .eye{cursor:pointer;font-size:18px;color:#9ca3af;padding:4px}
-  .btn{width:100%;padding:13px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;margin-top:20px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3);transition:.2s}
-  .btn:active{transform:scale(.97)}
-  .btn:disabled{background:#9ca3af;box-shadow:none;cursor:not-allowed}
-  .link{font-size:12.5px;text-align:center;margin-top:14px;color:#6b7280}
-  .link a{color:#16a34a;font-weight:700;text-decoration:none}
-  /* MAINTENANCE MODE */
-  .maintenance{display:none;text-align:center}
-  .maintenance.show{display:block}
-  .login-form.show{display:block}
-  .login-form{display:none}
-  .maintenance-icon{width:80px;height:80px;background:#fef3c7;color:#d97706;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto}
+  h1{font-size:20px;font-weight:700;margin-top:14px;color:#111}
+  .maintenance-icon{width:80px;height:80px;background:#fef3c7;color:#d97706;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:18px auto 0}
   .maintenance h2{font-size:22px;font-weight:800;margin-top:16px;color:#111}
-  .maintenance p{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.6}
-  .badge-maintenance{display:inline-block;background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:12px}
-  .admin-toggle{margin-top:20px;padding:12px;border:1px dashed #e5e7eb;border-radius:10px;background:#f9fafb}
-  .admin-toggle p{font-size:11px;color:#9ca3af;text-align:center}
-  .btn-admin{width:100%;padding:10px;background:#fff;border:1.5px solid #e5e7eb;border-radius:8px;font-size:12px;font-weight:600;margin-top:8px;cursor:pointer}
+  .maintenance p.main{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.6}
+  .badge-maintenance{display:inline-block;background:#fee2e2;color:#991b1b;padding:8px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-top:12px}
+  .badge-wait{display:inline-block;background:#dcfce7;color:#166534;padding:8px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-top:10px}
+  .info-box{background:#f9fafb;border:1.5px solid #f3f4f6;border-radius:12px;padding:14px;margin-top:16px;text-align:left}
+  .info-box h4{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .info-box ul{list-style:none;padding:0;margin-top:8px}
+  .info-box ul li{font-size:12.5px;color:#374151;padding:6px 0;border-bottom:1px solid #f3f4f6;display:flex;gap:8px;line-height:1.5}
+  .info-box ul li:last-child{border-bottom:none}
+  .dot{width:6px;height:6px;background:#22c55e;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .dot.yellow{background:#f59e0b}
 </style>
 </head>
 <body>
 <div class="card">
-  <!-- LOGO SELALU ADA -->
   <div class="logo">🏠</div>
   <h1>Manajemen Kontrakan</h1>
   
-  <!-- FORM LOGIN NORMAL -->
-  <div id="loginForm" class="login-form show">
-    <p class="sub">Masuk untuk kelola kontrakan Rp 55.000.000 / tahun</p>
-    
-    <div class="field">
-      <label>Nama Lengkap</label>
-      <div class="input-wrap">
-        <span class="icon">👤</span>
-        <input type="text" id="namaInput" placeholder="Nama sesuai KTP">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Nomor Telepon</label>
-      <div class="input-wrap">
-        <span class="icon">📱</span>
-        <input type="tel" id="telpInput" placeholder="0812-xxxx-xxxx">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Kata Sandi</label>
-      <div class="input-wrap">
-        <span class="icon">🔒</span>
-        <input type="password" id="passInput" placeholder="Masukkan kata sandi">
-        <span class="eye" id="eyeBtn">👁️</span>
-      </div>
-    </div>
-
-    <button class="btn" id="btnMasuk">Masuk</button>
-    <div class="link">Belum punya akun? <a href="register.html">Daftar di sini</a></div>
-
-    <!-- TOGGLE MAINTENANCE BUAT LU DOANG -->
-    <div class="admin-toggle">
-      <p>🔧 Mode Maintenance (Khusus Admin)</p>
-      <button class="btn-admin" id="btnMaintenanceOn">🔧 Aktifkan Maintenance di Luar</button>
-      <p style="margin-top:6px">Klik ini kalau mau index.html maintenance-in dulu</p>
-    </div>
-  </div>
-
-  <!-- MAINTENANCE MODE - YANG DILUAR LIAT INI -->
-  <div id="maintenancePage" class="maintenance">
+  <div class="maintenance">
     <div class="maintenance-icon">🔧</div>
-    <h2>Sedang Maintenance</h2>
-    <p>Aplikasi <b>Manajemen Kontrakan</b> sedang dalam pemeliharaan di luar.<br>Mohon maaf, login dimatikan sementara.<br><br>Kami sedang update fitur:<br>• Pembayaran Rp 55.000.000<br>• Waktu Sewa Kontrak + Storage 2TB<br>• Upload Bukti Transfer WA 0811-807-734<br>• Informasi dari Pengelola</p>
-    <div class="badge-maintenance">⏳ Estimasi selesai: Segera</div>
-    <p style="font-size:11px;color:#9ca3af;margin-top:14px">Hubungi pengelola: 0811-807-734 / 0851-2333-2018</p>
+    <h2>Lagi Maintenance Ya?</h2>
+    <p class="main">Aplikasi <b>Manajemen Kontrakan</b> sedang dalam perbaikan berkala.<br>Mohon maaf, akses login dimatikan sementara.</p>
     
-    <!-- TOMBOL MATIKAN MAINTENANCE BUAT LU -->
-    <div class="admin-toggle">
-      <p>🔧 Admin - Matikan Maintenance?</p>
-      <button class="btn-admin" id="btnMaintenanceOff" style="background:#dcfce7;border-color:#bbf7d0;color:#166534;font-weight:700">✅ Matikan Maintenance - Buka Login Lagi</button>
+    <div class="badge-maintenance">🚧 SEDANG DALAM PERBAIKAN - BERKALA</div>
+
+    <div class="info-box">
+      <h4>🛠️ Yang Lagi Kita Perbaiki:</h4>
+      <ul>
+        <li><span class="dot"></span> <span>Pembayaran - Rp 55.000.000 / tahun</span></li>
+        <li><span class="dot"></span> <span>Waktu Sewa Kontrak + Riwayat Tahunan</span></li>
+        <li><span class="dot yellow"></span> <span>Storage Cloud 2TB + Kuitansi PDF</span></li>
+        <li><span class="dot yellow"></span> <span>Upload Bukti Transfer & WA</span></li>
+        <li><span class="dot yellow"></span> <span>Informasi dari Pengelola</span></li>
+        <li><span class="dot"></span> <span>Pengaturan & fitur lainnya di dalam aplikasi</span></li>
+      </ul>
     </div>
+
+    <div class="info-box" style="background:#fffbeb;border-color:#fde68a">
+      <h4>⏰ Kapan Dibuka Lagi?</h4>
+      <ul>
+        <li><span class="dot yellow"></span> <span>Sedang dikerjakan hari ini - berkala</span></li>
+        <li><span class="dot yellow"></span> <span><b>Sabar ya. Ditunggu fitur-fitur lainnya.</b><br>Mungkin fullnya kapan? Nanti dicek berkala.<br>Mungkin di <b>Jumat</b> atau kapan gitu kita buka lagi.</span></li>
+        <li><span class="dot yellow"></span> <span>Sedang dalam perbaikan gitu. Mungkin <b>besok atau Jumat</b> sudah selesai.</span></li>
+      </ul>
+    </div>
+
+    <div class="badge-wait">🙏 Sabar Ya - Ditunggu Fitur-Fitur Lainnya</div>
+
+    <div class="info-box" style="background:#f0fdf4;border-color:#bbf7d0">
+      <h4>💬 Hubungi Jika Penting:</h4>
+      <ul>
+        <li><span class="dot"></span> <span>WA Utama: <b>0811-807-734</b> - <a href="https://wa.me/62811807734?text=Halo%20Bro%2C%20aplikasi%20lagi%20maintenance%20ya%3F%20Kapan%20dibuka%20lagi%3F" style="color:#16a34a;font-weight:700;text-decoration:none">Chat</a></span></li>
+        <li><span class="dot"></span> <span>WA Cadangan: <b>0851-2333-2018</b> - <a href="https://wa.me/6285123332018?text=Halo%20Bro%2C%20aplikasi%20lagi%20maintenance%20ya%3F" style="color:#2563eb;font-weight:700;text-decoration:none">Chat</a></span></li>
+      </ul>
+    </div>
+
+    <p style="font-size:11px;color:#9ca3af;margin-top:16px">Terima kasih atas pengertiannya 🙏</p>
   </div>
 </div>
-
-<script>
-  // CEK STATUS MAINTENANCE DARI STORAGE
-  let isMaintenance = localStorage.getItem('maintenance_mode') === 'true';
-  const loginForm = document.getElementById('loginForm');
-  const maintenancePage = document.getElementById('maintenancePage');
-
-  function updateMaintenanceUI(){
-    if(isMaintenance){
-      loginForm.classList.remove('show');
-      maintenancePage.classList.add('show');
-    } else {
-      loginForm.classList.add('show');
-      maintenancePage.classList.remove('show');
-    }
-  }
-  updateMaintenanceUI();
-
-  // TOGGLE MAINTENANCE
-  document.getElementById('btnMaintenanceOn').addEventListener('click', ()=>{
-    if(confirm('Aktifkan maintenance mode? Orang di luar akan lihat halaman maintenance.')){
-      localStorage.setItem('maintenance_mode','true');
-      isMaintenance = true;
-      updateMaintenanceUI();
-      alert('Maintenance AKTIF - index.html sekarang maintenance-in di luar!');
-    }
-  });
-
-  document.getElementById('btnMaintenanceOff').addEventListener('click', ()=>{
-    localStorage.setItem('maintenance_mode','false');
-    isMaintenance = false;
-    updateMaintenanceUI();
-    alert('Maintenance MATI - Login dibuka lagi!');
-  });
-
-  // LOGIN LOGIC BIASA - TIDAK DIHAPUS
-  const eyeBtn = document.getElementById('eyeBtn');
-  const passInput = document.getElementById('passInput');
-  eyeBtn.addEventListener('click', ()=>{
-    if(passInput.type==='password'){passInput.type='text';eyeBtn.textContent='🙈';}
-    else{passInput.type='password';eyeBtn.textContent='👁️';}
-  });
-
-  document.getElementById('btnMasuk').addEventListener('click', ()=>{
-    const nama = document.getElementById('namaInput').value.trim();
-    const telp = document.getElementById('telpInput').value.trim();
-    const pass = document.getElementById('passInput').value.trim();
-    if(!nama || !telp || !pass){alert('Lengkapi Nama, Telepon, dan Password!');return;}
-    localStorage.setItem('penyewa_nama', nama);
-    localStorage.setItem('penyewa_telp', telp);
-    window.location.href='dashboard.html';
-  });
-</script>
 </body>
 </html>
