@@ -3,73 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maintenance - Manajemen Kontrakan</title>
+<title>Login - Manajemen Kontrakan V1</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-  body{min-height:100vh;background:#f1f3f5;display:flex;align-items:center;justify-content:center;padding:16px}
-  .card{width:100%;max-width:400px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center}
-  .logo{width:56px;height:56px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:28px;margin:0 auto;box-shadow:0 8px 20px rgba(34,197,94,.3)}
-  h1{font-size:20px;font-weight:700;margin-top:14px;color:#111}
-  .maintenance-icon{width:80px;height:80px;background:#fef3c7;color:#d97706;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:18px auto 0}
-  .maintenance h2{font-size:22px;font-weight:800;margin-top:16px;color:#111}
-  .maintenance p.main{font-size:13.5px;color:#6b7280;margin-top:8px;line-height:1.6}
-  .badge-maintenance{display:inline-block;background:#fee2e2;color:#991b1b;padding:8px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-top:12px}
-  .badge-wait{display:inline-block;background:#dcfce7;color:#166534;padding:8px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-top:10px}
-  .info-box{background:#f9fafb;border:1.5px solid #f3f4f6;border-radius:12px;padding:14px;margin-top:16px;text-align:left}
-  .info-box h4{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
-  .info-box ul{list-style:none;padding:0;margin-top:8px}
-  .info-box ul li{font-size:12.5px;color:#374151;padding:6px 0;border-bottom:1px solid #f3f4f6;display:flex;gap:8px;line-height:1.5}
-  .info-box ul li:last-child{border-bottom:none}
-  .dot{width:6px;height:6px;background:#22c55e;border-radius:50%;margin-top:6px;flex-shrink:0}
-  .dot.yellow{background:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
+body{min-height:100vh;background:#f1f3f5;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:400px;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.header-icon{width:56px;height:56px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin:0 auto}
+.title{text-align:center;margin-top:16px}
+.title h1{font-size:20px;font-weight:700}
+.title p{font-size:13px;color:#6b7280;margin-top:6px}
+.input-group{margin-top:18px}
+.input-group label{font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px}
+.input-wrap{position:relative;display:flex;align-items:center;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:0 14px}
+.input-wrap input{flex:1;padding:14px 0;background:transparent;border:none;outline:none;font-size:14px}
+.input-wrap:focus-within{border-color:#22c55e;background:#fff;box-shadow:0 0 0 3px #dcfce7}
+.eye{cursor:pointer;font-size:18px;color:#9ca3af;margin-left:8px}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;margin-top:22px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3)}
+.btn:active{transform:scale(.98)}
+.footer{text-align:center;margin-top:18px;font-size:13px;color:#6b7280}
+.footer a{color:#16a34a;font-weight:700;text-decoration:none}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-top:12px}
+.version{text-align:center;margin-top:16px;font-size:11px;color:#9ca3af}
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="logo">🏠</div>
-  <h1>Manajemen Kontrakan</h1>
-  
-  <div class="maintenance">
-    <div class="maintenance-icon">🔧</div>
-    <h2>Lagi Maintenance Ya?</h2>
-    <p class="main">Aplikasi <b>Manajemen Kontrakan</b> sedang dalam perbaikan berkala.<br>Mohon maaf, akses login dimatikan sementara.</p>
-    
-    <div class="badge-maintenance">🚧 SEDANG DALAM PERBAIKAN - BERKALA</div>
-
-    <div class="info-box">
-      <h4>🛠️ Yang Lagi Kita Perbaiki:</h4>
-      <ul>
-        <li><span class="dot"></span> <span>Pembayaran - Rp 55.000.000 / tahun</span></li>
-        <li><span class="dot"></span> <span>Waktu Sewa Kontrak + Riwayat Tahunan</span></li>
-        <li><span class="dot yellow"></span> <span>Storage Cloud 2TB + Kuitansi PDF</span></li>
-        <li><span class="dot yellow"></span> <span>Upload Bukti Transfer & WA</span></li>
-        <li><span class="dot yellow"></span> <span>Informasi dari Pengelola</span></li>
-        <li><span class="dot"></span> <span>Pengaturan & fitur lainnya di dalam aplikasi</span></li>
-      </ul>
-    </div>
-
-    <div class="info-box" style="background:#fffbeb;border-color:#fde68a">
-      <h4>⏰ Kapan Dibuka Lagi?</h4>
-      <ul>
-        <li><span class="dot yellow"></span> <span>Sedang dikerjakan hari ini - berkala</span></li>
-        <li><span class="dot yellow"></span> <span><b>Sabar ya. Ditunggu fitur-fitur lainnya.</b><br>Mungkin fullnya kapan? Nanti dicek berkala.<br>Mungkin di <b>Jumat</b> atau kapan gitu kita buka lagi.</span></li>
-        <li><span class="dot yellow"></span> <span>Sedang dalam perbaikan gitu. Mungkin <b>besok atau Jumat</b> sudah selesai.</span></li>
-      </ul>
-    </div>
-
-    <div class="badge-wait">🙏 Sabar Ya - Ditunggu Fitur-Fitur Lainnya</div>
-
-    <div class="info-box" style="background:#f0fdf4;border-color:#bbf7d0">
-      <h4>💬 Hubungi Jika Penting:</h4>
-      <ul>
-        <li><span class="dot"></span> <span>WA Utama: <b>0811-807-734</b> - <a href="https://wa.me/62811807734?text=Halo%20Bro%2C%20aplikasi%20lagi%20maintenance%20ya%3F%20Kapan%20dibuka%20lagi%3F" style="color:#16a34a;font-weight:700;text-decoration:none">Chat</a></span></li>
-        <li><span class="dot"></span> <span>WA Cadangan: <b>0851-2333-2018</b> - <a href="https://wa.me/6285123332018?text=Halo%20Bro%2C%20aplikasi%20lagi%20maintenance%20ya%3F" style="color:#2563eb;font-weight:700;text-decoration:none">Chat</a></span></li>
-      </ul>
-    </div>
-
-    <p style="font-size:11px;color:#9ca3af;margin-top:16px">Terima kasih atas pengertiannya 🙏</p>
-  </div>
+<div class="header-icon">🏠</div>
+<div class="title">
+<h1>Selamat Datang di Kontrakan</h1>
+<p>Manajemen Kontrakan - V1 Rilis</p>
+<div class="badge">✅ V1.0 - Sudah Rilis - Bisa Dibuka</div>
 </div>
+
+<div class="input-group">
+<label>Nama Lengkap</label>
+<div class="input-wrap">
+<input type="text" id="namaInput" placeholder="Muhammad Gibran Project">
+</div>
+</div>
+
+<div class="input-group">
+<label>Nomor Telepon</label>
+<div class="input-wrap">
+<input type="tel" id="telpInput" placeholder="0811-807-734">
+</div>
+</div>
+
+<div class="input-group">
+<label>Kata Sandi</label>
+<div class="input-wrap">
+<input type="password" id="passInput" placeholder="••••••••">
+<span class="eye" onclick="togglePass()">👁️</span>
+</div>
+</div>
+
+<button class="btn" onclick="doLogin()">Masuk - V1 Rilis</button>
+
+<div class="footer">
+Belum punya akun? <a href="register.html">Daftar di sini</a>
+</div>
+
+<div class="version">
+V1.0 - 19 September 2026<br>
+Jl. Tiner 2 No.27 RT 008/RW 02 Kayu Putih, Pulo Gadung, Jakarta Timur<br>
+WA: 0811-807-734 / 0851-2333-2018
+</div>
+</div>
+
+<script>
+function togglePass(){
+const p = document.getElementById('passInput');
+p.type = p.type === 'password' ? 'text' : 'password';
+}
+function doLogin(){
+const nama = document.getElementById('namaInput').value.trim() || 'Muhammad Gibran Project';
+const telp = document.getElementById('telpInput').value.trim() || '0811-807-734';
+const pass = document.getElementById('passInput').value.trim();
+if(!nama || !telp || !pass){
+alert('Isi semua field dulu bro!');
+return;
+}
+localStorage.setItem('penyewa_nama', nama);
+localStorage.setItem('penyewa_telp', telp);
+localStorage.setItem('register_nama', nama);
+localStorage.setItem('register_telp', telp);
+localStorage.setItem('login_time', new Date().toISOString());
+alert('✅ Login Berhasil - V1 Rilis!\nHalo ' + nama + '\n\nLokasi: Jl. Tiner 2 No.27 Kayu Putih');
+window.location.href = 'dashboard.html';
+}
+</script>
 </body>
 </html>
