@@ -1,3 +1,17 @@
+Checked task Commit and push v2/dashboard.html to GitHub
+Killed task Commit and push v2/dashboard.html to GitHub
+Analyzed dashboard.html:L1-561
+Analyzed dashboard.html:L1-561
+
+...`v2/dashboard.html` yang sudah kita perbaiki dan langsung menampilkannya di layar supaya kamu bisa menyalin kodenya dengan sekali klik tanpa perlu mengunduh atau mencari-cari file di folder. (Proses `git push` otomatis tadi terhenti karena membutuhkan login akun GitHub, jadi cara tercepat adalah menempelkan kode di bawah langsung ke GitHub.)
+
+**Cara memasangnya ke GitHub:**
+1. Klik ikon **Copy** di pojok kanan atas kotak kode di bawah ini.
+2. Buka halaman edit file di GitHub: https://github.com/mmuhammadgibran64-max/aplikasi-kontrakan/edit/main/v2/dashboard.html
+3. Klik di dalam area kode, tekan `Ctrl + A` lalu `Ctrl + V` untuk mengganti isinya, kemudian klik **Commit changes**.
+*(Kalau suatu saat mau melihat kode langsung dari komputer, klik kanan [dashboard.html](file:///C:/Users/dell/.gemini/antigravity/scratch/aplikasi-kontrakan/v2/dashboard.html) lalu pilih **Open with → Notepad / VS Code**.)*
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,6 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
 body{min-height:100vh;background:#f1f3f5;color:#111;-webkit-tap-highlight-color:transparent}
 .header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.header-left{display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .app-text h1{font-size:15px;font-weight:700}
 .app-text p{font-size:12.5px;color:#6b7280}
@@ -31,7 +46,8 @@ body{min-height:100vh;background:#f1f3f5;color:#111;-webkit-tap-highlight-color:
 .welcome-hero{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:24px;border-radius:20px;box-shadow:0 10px 30px rgba(34,197,94,.25)}
 .card{background:#fff;padding:22px;border-radius:16px;margin-top:18px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
 .fitur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
-.fitur-btn{width:100%;background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:2px solid #f3f4f6;text-align:left;transition:.2s}
+.fitur-btn{width:100%;background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:2px solid #f3f4f6;text-align:left;transition:.2s;touch-action:manipulation;position:relative;z-index:2}
+.fitur-btn>*{pointer-events:none}
 .fitur-btn:hover{border-color:#22c55e;transform:translateY(-3px);box-shadow:0 8px 30px rgba(34,197,94,.18)}
 .fitur-btn:active{transform:scale(.97);background:#f0fdf4}
 .fitur-icon{width:48px;height:48px;background:#dcfce7;color:#16a34a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
@@ -157,4 +173,404 @@ body{min-height:100vh;background:#f1f3f5;color:#111;-webkit-tap-highlight-color:
 </div>
 
 <div class="modal-overlay" id="modalReview"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3>👁️ Review Kuitansi - V2 Full + Klik + Keamanan</h3><button class="close-btn" id="closeReview">✕</button></div><div id="kuitansiContent" style="background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px"></div><button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download Kuitansi PDF - V2 Full + Klik + Keamanan</button></div></div>
-<div class="modal-overlay" id="modalAirListrik"><div class="modal" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>💡 Pasal 4 - Air Listrik - V2 Full + Klik + Keamanan</h3><button class="close-btn" id="closeAir">✕</button></div><div style="background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7">
+<div class="modal-overlay" id="modalAirListrik"><div class="modal" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>💡 Pasal 4 - Air Listrik - V2 Full + Klik + Keamanan</h3><button class="close-btn" id="closeAir">✕</button></div><div style="background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7"><p style="font-size:13.5px;font-weight:700">Pasal Kewajiban Bulanan PIHAK KEDUA:</p><p style="font-size:13px;color:#374151;margin-top:10px;text-align:justify">Pembayaran listrik, air, telpon, kebersihan dan keamanan dan hal-hal yang bersifat bulanan selama disewa oleh <b>PIHAK KEDUA</b> adalah menjadi tanggung jawab <b>PIHAK KEDUA</b>.</p><div style="margin-top:14px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px"><p style="font-size:13px;font-weight:700">Pasal 4:</p><p style="font-size:13px;color:#374151;margin-top:6px;text-align:justify">PIHAK KEDUA harus membayar semua kewajiban yang terjadi seperti tagihan listrik, air, telpon, kebersihan dan keamanan dan hal-hal yang bersifat bulanan, untuk bulan terakhir dibayarkan kontan kepada PIHAK PERTAMA mengacu pada tagihan terakhir, apabila ada kelebihan akan dikembalikan PIHAK PERTAMA.</p></div></div><button class="btn-bayar" id="btnMengertiAir" style="margin-top:14px">✅ Mengerti</button></div></div>
+
+<div class="modal-overlay" id="modalKerusakan"><div class="modal" style="max-width:540px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔧 Informasi Kerusakan - Pasal 5 & 6 - V2 Full + Klik</h3><button class="close-btn" id="closeKerusakan">✕</button></div><div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7"><p style="font-size:13.5px;font-weight:700">Pasal Kerusakan Kecil & Besar:</p><p style="font-size:13px;color:#374151;margin-top:10px;text-align:justify">Jika terjadi kerusakan kecil, seperti genteng bocor/pecah, ubin pecah dll, merupakan kewajiban <b>PIHAK KEDUA</b> untuk memperbaikinya, KECUALI dalam kerusakan tersebut harus mengganti yang fundamental seperti mengganti baja ringan, dan kerusakan besar yang disebabkan oleh ALAM (misalnya: GEMPA, BANJIR dll) ini menjadi tanggung jawab <b>PIHAK PERTAMA</b>.</p><div style="margin-top:14px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px"><p style="font-size:13px;font-weight:700">Pasal 5 & 6:</p><p style="font-size:13px;color:#374151;margin-top:6px;text-align:justify">PIHAK KEDUA harus menyimpan dan menyerahkan bukti pembayaran tiap bulan kepada PIHAK PERTAMA.</p></div></div><button class="btn-bayar" id="btnMengertiKerusakan" style="margin-top:14px;background:#f59e0b">✅ Mengerti</button></div></div>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+function openMenu(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
+function closeMenu(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+document.getElementById('btnHamburger').addEventListener('click', openMenu);
+document.getElementById('btnClose').addEventListener('click', closeMenu);
+overlay.addEventListener('click', closeMenu);
+
+const pages = {
+  beranda: document.getElementById('berandaPage'),
+  profil: document.getElementById('profilPage'),
+  lokasi: document.getElementById('lokasiPage'),
+  pembayaran: document.getElementById('pembayaranPage'),
+  perpanjangan: document.getElementById('perpanjanganPage'),
+  upload: document.getElementById('uploadPage'),
+  info: document.getElementById('infoPage'),
+  pengaturan: document.getElementById('pengaturanPage'),
+  perawatan: document.getElementById('perawatanPage'),
+  keamanan: document.getElementById('keamananPage')
+};
+const menuMap = {
+  beranda: 'mBeranda',
+  profil: 'mProfil',
+  lokasi: 'mLokasi',
+  pembayaran: 'mBayar',
+  perpanjangan: 'mSewa',
+  upload: 'mUpload',
+  info: 'mInfo',
+  pengaturan: 'mSetting',
+  perawatan: 'mRawat',
+  keamanan: 'mKeamanan'
+};
+
+function setActiveMenu(key){
+  document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+  const el = document.getElementById(menuMap[key]);
+  if(el) el.classList.add('active');
+}
+
+function showPage(key){
+  Object.values(pages).forEach(p => { if(p) p.classList.remove('show'); });
+  if(pages[key]) pages[key].classList.add('show');
+  setActiveMenu(key);
+  closeMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function loadProfile(){
+  const n = localStorage.getItem('penyewa_nama') || localStorage.getItem('register_nama') || 'Muhammad Gibran Project';
+  const t = localStorage.getItem('penyewa_telp') || localStorage.getItem('register_telp') || '0811-807-734 - WA V2 Full';
+  const d = localStorage.getItem('penyewa_domisili') || localStorage.getItem('register_domisili') || 'Jl. Tiner 2 No.27 RT 008/RW 02 Kayu Putih, Pulo Gadung, Jakarta Timur - V2 Full + Klik + Keamanan';
+  const init = n.trim().charAt(0).toUpperCase() || 'P';
+  document.getElementById('sapaNama').textContent = n;
+  document.getElementById('menuNama').textContent = n;
+  document.getElementById('avatarInit').textContent = init;
+  document.getElementById('profilAvatarBig').textContent = init;
+  document.getElementById('profilNamaBig').textContent = n + ' - V2 Full';
+  document.getElementById('profilNama').textContent = n;
+  document.getElementById('profilTelp').textContent = t;
+  document.getElementById('profilDom').textContent = d;
+}
+
+function showBeranda(){ showPage('beranda'); renderAll(); loadFiturBaru(); }
+function showProfil(){ loadProfile(); showPage('profil'); }
+function showLokasi(){ showPage('lokasi'); }
+function showBayar(){ showPage('pembayaran'); updateBayarUI(); }
+function showSewa(){ showPage('perpanjangan'); renderAll(); }
+function showUpload(){ showPage('upload'); }
+function showInfo(){ showPage('info'); }
+function showSetting(){ showPage('pengaturan'); loadPinInfo(); }
+function showRawat(){ showPage('perawatan'); }
+function showKeamanan(){ showPage('keamanan'); loadPinInfo(); }
+
+const navActions = {
+  mBeranda: showBeranda,
+  mProfil: showProfil,
+  mLokasi: showLokasi,
+  mBayar: showBayar,
+  mSewa: showSewa,
+  mUpload: showUpload,
+  mInfo: showInfo,
+  mSetting: showSetting,
+  mRawat: showRawat,
+  mKeamanan: showKeamanan,
+  cardProfil: showProfil,
+  cardLokasi: showLokasi,
+  cardBayar: showBayar,
+  cardSewa: showSewa,
+  cardUpload: showUpload,
+  cardInfo: showInfo,
+  cardSetting: showSetting,
+  cardRawat: showRawat,
+  back1: showBeranda,
+  back2: showBeranda,
+  back3: showBeranda,
+  back4: showBeranda,
+  back5: showBeranda,
+  back6: showBeranda,
+  back7: showBeranda,
+  back8: showBeranda,
+  back9: showBeranda,
+  btnGoBayar: showBayar
+};
+Object.entries(navActions).forEach(([id, fn]) => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('click', fn);
+});
+
+let riwayat = JSON.parse(localStorage.getItem('riwayat_bayar') || '[]');
+let uploadedFiles = JSON.parse(localStorage.getItem('uploaded_bukti') || '[]');
+
+function getNextYear(){
+  if(riwayat.length === 0) return 2026;
+  return Math.max(...riwayat.map(r => r.tahun)) + 1;
+}
+
+function renderAll(){
+  renderTimeline();
+  renderStorage();
+}
+
+function renderTimeline(){
+  const container = document.getElementById('timelineBayar');
+  if(!container) return;
+  if(riwayat.length === 0){
+    container.innerHTML = '<p style="font-size:13px;color:#9ca3af">Belum ada pembayaran. Riwayat kosong.</p>' +
+      `<div class="year-card" style="border-style:dashed"><div style="width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">⏳</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${getNextYear()} - Belum Bayar</h4><p style="font-size:12px;color:#6b7280">Jatuh tempo 19 Sep ${getNextYear()}</p></div><div class="check pending">○</div></div>`;
+    return;
+  }
+  const sorted = [...riwayat].sort((a,b) => a.tahun - b.tahun);
+  container.innerHTML = sorted.map(r =>
+    `<div class="year-card lunas"><div style="width:40px;height:40px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">✅</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${r.tahun} - LUNAS - ${r.nama}</h4><p style="font-size:12px;color:#6b7280">${r.tanggal} | Rp 55.000.000</p></div><div class="check done">✓</div></div>`
+  ).join('') +
+    `<div class="year-card" style="border-style:dashed"><div style="width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">⏳</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${getNextYear()} - Belum Bayar</h4><p style="font-size:12px;color:#6b7280">Jatuh tempo 19 Sep ${getNextYear()}</p></div><div class="check pending">○</div></div>`;
+}
+
+function renderStorage(){
+  const fileList = document.getElementById('fileList');
+  const storageUsedText = document.getElementById('storageUsedText');
+  const storageFill = document.getElementById('storageFill');
+  const storagePercent = document.getElementById('storagePercent');
+  const fileCount = document.getElementById('fileCount');
+  const totalFiles = riwayat.length + uploadedFiles.length;
+  const usedMB = riwayat.length * 2.5 + uploadedFiles.reduce((s, f) => s + (f.sizeMB || 1), 0);
+  const usedGB = (usedMB / 1024).toFixed(2);
+  const percent = ((usedMB / (2 * 1024 * 1024)) * 100).toFixed(4);
+  if(storageUsedText) storageUsedText.textContent = `${usedGB} GB dari 2 TB digunakan`;
+  if(storagePercent) storagePercent.textContent = `${percent}%`;
+  if(storageFill) storageFill.style.width = `${Math.min(100, Math.max(totalFiles ? 2 : 0, parseFloat(percent) * 100))}%`;
+  if(fileCount) fileCount.textContent = `${totalFiles} file`;
+  if(!fileList) return;
+  if(totalFiles === 0){
+    fileList.innerHTML = `<div style="padding:20px;text-align:center;border:1.5px dashed #e5e7eb;border-radius:10px;margin-top:8px"><p style="font-size:24px">📂</p><p style="font-size:13px;color:#9ca3af">Penyimpanan kosong - Kuitansi_2026_Nama.pdf akan muncul di sini</p></div>`;
+    return;
+  }
+  const sorted = [...riwayat].sort((a,b) => b.tahun - a.tahun);
+  const kuitansiHtml = sorted.map((r, i) => `
+    <div class="file-item">
+      <div class="file-icon">📄</div>
+      <div class="file-info">
+        <h5>Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf</h5>
+        <p>${r.nama} - Tahun ${r.tahun} - ${r.tanggal} - Rp 55.000.000</p>
+      </div>
+      <button class="btn-action" onclick="reviewFile(${i})">👁️</button>
+      <button class="btn-action" onclick="downloadFile(${i})">⬇️</button>
+    </div>`).join('');
+  const buktiHtml = uploadedFiles.map(f => `
+    <div class="file-item">
+      <div class="file-icon">📸</div>
+      <div class="file-info">
+        <h5>${f.name}</h5>
+        <p>${f.sizeLabel} - Diupload ${f.tanggal}</p>
+      </div>
+      <div class="check done">✓</div>
+    </div>`).join('');
+  fileList.innerHTML = kuitansiHtml + buktiHtml;
+}
+
+let currentReviewIndex = 0;
+function reviewFile(index){
+  const sorted = [...riwayat].sort((a,b) => b.tahun - a.tahun);
+  const r = sorted[index];
+  if(!r) return;
+  currentReviewIndex = index;
+  document.getElementById('kuitansiContent').innerHTML =
+    `<p><b>📄 KUITANSI PEMBAYARAN</b></p><br><p><b>Nama:</b> ${r.nama}</p><p><b>Tahun:</b> ${r.tahun}</p><p><b>Tanggal:</b> ${r.tanggal}</p><p><b>Nominal:</b> Rp 55.000.000</p><p><b>Alamat:</b> Jl. Tiner 2 No.27 Kayu Putih</p>`;
+  document.getElementById('btnDownloadFromModal').textContent = `⬇️ Download Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
+  document.getElementById('modalReview').classList.add('show');
+}
+function closeReviewModal(){ document.getElementById('modalReview').classList.remove('show'); }
+document.getElementById('closeReview').addEventListener('click', closeReviewModal);
+document.getElementById('modalReview').addEventListener('click', e => { if(e.target.id === 'modalReview') closeReviewModal(); });
+
+function downloadFile(index){
+  const sorted = [...riwayat].sort((a,b) => b.tahun - a.tahun);
+  const r = sorted[index];
+  if(!r) return;
+  const content = `KUITANSI\nNama: ${r.nama}\nTahun: ${r.tahun}\nTanggal: ${r.tanggal}\nNominal: Rp 55.000.000\nAlamat: Jl. Tiner 2 No.27 RT 008/RW 02 Kayu Putih Pulo Gadung Jakarta Timur`;
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+document.getElementById('btnDownloadFromModal').addEventListener('click', () => { downloadFile(currentReviewIndex); closeReviewModal(); });
+
+function updateBayarUI(){
+  const nextYear = getNextYear();
+  document.getElementById('tahunBayarLabel').textContent = nextYear;
+  document.getElementById('statusBadge').textContent = 'Belum Lunas ' + nextYear;
+  document.getElementById('tglBayar').textContent = 'Belum dibayar - Tahun ' + nextYear;
+}
+
+document.getElementById('btnBayar').addEventListener('click', () => {
+  const nextYear = getNextYear();
+  const namaBayar = localStorage.getItem('penyewa_nama') || localStorage.getItem('register_nama') || 'Muhammad Gibran Project';
+  if(confirm('Konfirmasi bayar cash Rp 55.000.000 untuk tahun ' + nextYear + ' atas nama ' + namaBayar + '?')){
+    const now = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    riwayat.push({ tahun: nextYear, tanggal: now, metode: 'Cash - Tunai', nominal: 'Rp 55.000.000', nama: namaBayar });
+    localStorage.setItem('riwayat_bayar', JSON.stringify(riwayat));
+    renderAll();
+    alert('Berhasil! File Kuitansi_' + nextYear + '_' + namaBayar.replace(/\s+/g,'') + '.pdf tersimpan di Storage 2TB.');
+    showSewa();
+  }
+});
+
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+const previewUpload = document.getElementById('previewUpload');
+const btnKonfirmasiUpload = document.getElementById('btnKonfirmasiUpload');
+let selectedUploadFile = null;
+if(uploadArea && fileInput){
+  uploadArea.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if(file){
+      selectedUploadFile = file;
+      previewUpload.style.display = 'block';
+      previewUpload.innerHTML = `<div class="file-item" style="background:#f0fdf4;border-color:#bbf7d0"><div class="file-icon">📸</div><div class="file-info"><h5>${file.name}</h5><p>${(file.size/1024).toFixed(1)} KB - Siap diupload</p></div><div class="check done">✓</div></div>`;
+      btnKonfirmasiUpload.style.display = 'block';
+    }
+  });
+  btnKonfirmasiUpload.addEventListener('click', () => {
+    if(selectedUploadFile){
+      const now = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      uploadedFiles.push({
+        name: selectedUploadFile.name,
+        sizeLabel: (selectedUploadFile.size / 1024).toFixed(1) + ' KB',
+        sizeMB: selectedUploadFile.size / (1024 * 1024),
+        tanggal: now
+      });
+      localStorage.setItem('uploaded_bukti', JSON.stringify(uploadedFiles));
+      renderStorage();
+    }
+    alert('Bukti transfer berhasil disimpan di Storage 2TB! Konfirmasi via WA 0811-807-734 / 0851-2333-2018');
+    selectedUploadFile = null;
+    previewUpload.style.display = 'none';
+    btnKonfirmasiUpload.style.display = 'none';
+    fileInput.value = '';
+  });
+}
+
+const modalAir = document.getElementById('modalAirListrik');
+const modalKerusakan = document.getElementById('modalKerusakan');
+function openAirModal(){ modalAir.classList.add('show'); }
+function closeAirModal(){ modalAir.classList.remove('show'); }
+function openKerusakanModal(){ modalKerusakan.classList.add('show'); }
+function closeKerusakanModal(){ modalKerusakan.classList.remove('show'); }
+document.getElementById('cardAirListrik').addEventListener('click', openAirModal);
+document.getElementById('closeAir').addEventListener('click', closeAirModal);
+document.getElementById('btnMengertiAir').addEventListener('click', closeAirModal);
+modalAir.addEventListener('click', e => { if(e.target.id === 'modalAirListrik') closeAirModal(); });
+
+document.getElementById('cardKerusakan').addEventListener('click', openKerusakanModal);
+document.getElementById('closeKerusakan').addEventListener('click', closeKerusakanModal);
+document.getElementById('btnMengertiKerusakan').addEventListener('click', closeKerusakanModal);
+modalKerusakan.addEventListener('click', e => { if(e.target.id === 'modalKerusakan') closeKerusakanModal(); });
+
+document.getElementById('btnWaRawat').addEventListener('click', () => {
+  const txt = document.getElementById('inputRawat').value.trim() || 'Halo Bro ada kerusakan di Jl. Tiner 2 No.27';
+  window.open('https://wa.me/62811807734?text=' + encodeURIComponent(txt), '_blank');
+});
+
+function loadFiturBaru(){
+  const saved = JSON.parse(localStorage.getItem('v2_fitur_baru') || '[]');
+  const box = document.getElementById('listFiturBaru');
+  if(!box) return;
+  if(saved.length === 0){
+    box.textContent = 'Belum ada update - V2 Aktif - 8 icon bisa diklik - Storage 2TB siap - Keamanan Akun Aman';
+    return;
+  }
+  box.innerHTML = saved.map(item => `<div>✅ <b>${item.versi}</b> (${item.size}): ${item.fitur}</div>`).join('');
+}
+
+let dlTimer = null;
+document.getElementById('btnDownloadUpdate').addEventListener('click', () => {
+  if(dlTimer) return;
+  const fitur = document.getElementById('inputFitur').value.trim() || 'Update Fitur Baru V2';
+  const size = document.getElementById('inputSize').value.trim() || '85 MB';
+  const versi = document.getElementById('inputVersi').value.trim() || 'V2.1';
+  let mb = parseFloat(size) || 85;
+  if(size.toLowerCase().includes('gb')) mb = mb * 1024;
+  let cur = 0;
+  const btn = document.getElementById('btnDownloadUpdate');
+  btn.disabled = true;
+  dlTimer = setInterval(() => {
+    cur += mb / 20;
+    if(cur >= mb){
+      clearInterval(dlTimer);
+      dlTimer = null;
+      document.getElementById('dlText').textContent = `${mb.toFixed(1)} MB dari ${size}`;
+      document.getElementById('dlPercent').textContent = '100%';
+      document.getElementById('dlBar').style.width = '100%';
+      document.getElementById('dlStatus').textContent = `✅ ${versi} selesai! Fitur muncul otomatis di Beranda.`;
+      const saved = JSON.parse(localStorage.getItem('v2_fitur_baru') || '[]');
+      saved.unshift({ versi, size, fitur });
+      localStorage.setItem('v2_fitur_baru', JSON.stringify(saved));
+      loadFiturBaru();
+      btn.disabled = false;
+      alert(`✅ Upgrade ${versi} selesai! Fitur "${fitur}" sekarang sudah muncul di Beranda.`);
+      return;
+    }
+    const pct = Math.floor((cur / mb) * 100);
+    document.getElementById('dlText').textContent = `${cur.toFixed(1)} MB dari ${size}`;
+    document.getElementById('dlPercent').textContent = pct + '%';
+    document.getElementById('dlBar').style.width = pct + '%';
+    document.getElementById('dlStatus').textContent = `⏳ Mendownload ${versi} (${size})... Tetap bisa klik semua fitur lain!`;
+  }, 150);
+});
+
+function loadPinInfo(){
+  const pin = localStorage.getItem('admin_pin') || '12345 / kontrakan123';
+  const pinEl = document.getElementById('pinInfo');
+  if(pinEl) pinEl.textContent = `PIN: ${pin} - V2 Always Open - Gak perlu tap 5x lagi - V2 Dipakai Dulu - Diaman Akunnya!`;
+}
+
+document.getElementById('btnGantiPass').addEventListener('click', () => {
+  const currentPass = localStorage.getItem('penyewa_password') || '123456';
+  const oldP = document.getElementById('oldPass').value;
+  const newP = document.getElementById('newPass').value;
+  const confP = document.getElementById('confirmPass').value;
+  if(oldP !== currentPass){
+    alert('❌ Password lama salah! (Default: 123456)');
+    return;
+  }
+  if(newP.length < 6){
+    alert('❌ Password baru minimal 6 karakter!');
+    return;
+  }
+  if(newP !== confP){
+    alert('❌ Konfirmasi password tidak cocok!');
+    return;
+  }
+  localStorage.setItem('penyewa_password', newP);
+  document.getElementById('oldPass').value = '';
+  document.getElementById('newPass').value = '';
+  document.getElementById('confirmPass').value = '';
+  alert('✅ Password berhasil diganti dan diamankan di localStorage!');
+});
+
+document.getElementById('btnGantiPin').addEventListener('click', () => {
+  const newPin = document.getElementById('newPin').value.trim();
+  if(!newPin){
+    alert('❌ Masukkan PIN baru dulu!');
+    return;
+  }
+  localStorage.setItem('admin_pin', newPin);
+  document.getElementById('newPin').value = '';
+  loadPinInfo();
+  alert('✅ PIN Admin berhasil diganti ke: ' + newPin);
+});
+
+document.getElementById('btnLogout').addEventListener('click', () => {
+  if(confirm('Yakin mau keluar? Nanti data di Profil Saya akan KAPUS. Pas login lagi baru ada lagi.')){
+    localStorage.removeItem('penyewa_nama');
+    localStorage.removeItem('penyewa_telp');
+    localStorage.removeItem('penyewa_domisili');
+    localStorage.removeItem('register_nama');
+    localStorage.removeItem('register_telp');
+    localStorage.removeItem('register_domisili');
+    localStorage.removeItem('riwayat_bayar');
+    window.location.href = 'index.html';
+  }
+});
+
+loadProfile();
+loadFiturBaru();
+loadPinInfo();
+renderAll();
+updateBayarUI();
+</script>
+</body>
+</html>
+```
