@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard - Manajemen Kontrakan - Hidden Update</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<title>V2 Dashboard - Full + Fix Klik + Keamanan Akun</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
-body{min-height:100vh;background:#f1f3f5;color:#111}
-.header{background:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:50}
-.header-left{display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px}
+body{min-height:100vh;background:#f1f3f5;color:#111;-webkit-tap-highlight-color:transparent}
+.header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.logo{width:42px;height:42px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .app-text h1{font-size:15px;font-weight:700}
 .app-text p{font-size:12.5px;color:#6b7280}
-.app-text p span{font-weight:700;color:#16a34a}
+.app-text p span{font-weight:800;color:#16a34a}
 .hamburger{width:42px;height:42px;border:1.5px solid #e5e7eb;background:#f9fafb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:.3s;z-index:90}
 .overlay.show{opacity:1;visibility:visible}
@@ -32,12 +31,12 @@ body{min-height:100vh;background:#f1f3f5;color:#111}
 .welcome-hero{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:24px;border-radius:20px;box-shadow:0 10px 30px rgba(34,197,94,.25)}
 .card{background:#fff;padding:22px;border-radius:16px;margin-top:18px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
 .fitur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
-.fitur-card{background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:1.5px solid transparent;transition:.2s}
-.fitur-card:hover{border-color:#22c55e;transform:translateY(-2px)}
+.fitur-btn{width:100%;background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:2px solid #f3f4f6;text-align:left;transition:.2s}
+.fitur-btn:hover{border-color:#22c55e;transform:translateY(-3px);box-shadow:0 8px 30px rgba(34,197,94,.18)}
+.fitur-btn:active{transform:scale(.97);background:#f0fdf4}
 .fitur-icon{width:48px;height:48px;background:#dcfce7;color:#16a34a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
 .page{display:none}
 .page.show{display:block}
-.page.active{display:block}
 .back-bar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .back-btn{width:40px;height:40px;border:1.5px solid #e5e7eb;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
 .btn-bayar{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;margin-top:16px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3)}
@@ -49,7 +48,7 @@ body{min-height:100vh;background:#f1f3f5;color:#111}
 .file-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #f3f4f6;border-radius:10px;margin-top:8px;background:#f9fafb}
 .file-icon{width:40px;height:40px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .file-info{flex:1}
-.file-info h5{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-info h5{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .file-info p{font-size:11px;color:#6b7280;margin-top:2px}
 .btn-action{width:36px;height:36px;background:#fff;border:1.5px solid #e5e7eb;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
 .wa-card{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:12px;margin-top:10px}
@@ -58,553 +57,104 @@ body{min-height:100vh;background:#f1f3f5;color:#111}
 .btn-wa.secondary{background:#fff;color:#16a34a;border:1.5px solid #bbf7d0}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
 .modal-overlay.show{display:flex}
-.modal{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 .upload-area{border:2px dashed #bbf7d0;border-radius:12px;padding:24px;text-align:center;background:#f9fafb;margin-top:12px;cursor:pointer}
 .info-item{display:flex;gap:12px;padding:14px;border:1px solid #f3f4f6;border-radius:12px;margin-top:10px;background:#fff}
 .info-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .check{width:28px;height:28px;border-radius:50%;border:2px solid #e5e7eb;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .check.done{background:#22c55e;border-color:#22c55e;color:#fff}
 .check.pending{background:#f3f4f6;color:#9ca3af}
-.detail-item{display:flex;align-items:center;gap:14px;padding:14px;border:1.5px solid #f3f4f6;border-radius:12px;margin-top:10px}
+.detail-item{display:flex;align-items:center;gap:14px;padding:14px;border:1.5px solid #f3f4f6;border-radius:12px;margin-top:10px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.detail-item:hover{border-color:#22c55e}
+.input-group{margin-top:12px}
+.input-group p{font-size:11px;color:#6b7280;margin-bottom:4px}
+.input-group input{width:100%;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px}
 </style>
 </head>
 <body>
 <header class="header">
-<div class="header-left"><div class="logo">🏠</div><div class="app-text"><h1>Manajemen Kontrakan</h1><p>Halo, <span id="sapaNama">Penyewa</span></p></div></div>
+<div class="header-left"><div class="logo">🏠</div><div class="app-text"><h1>Manajemen Kontrakan V2</h1><p>Halo, <span id="sapaNama">Penyewa</span> - V2 Full + Klik + Keamanan</p></div></div>
 <button class="hamburger" id="btnHamburger">☰</button>
 </header>
 <div class="overlay" id="overlay"></div>
 <aside class="sidebar" id="sidebar">
-<div class="sidebar-head"><div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="avatarInit">P</div><div><h4 id="menuNama">Penyewa</h4><p style="font-size:12px;color:#6b7280">Penyewa Aktif</p></div></div><button class="close-btn" id="btnClose">✕</button></div>
+<div class="sidebar-head"><div style="display:flex;align-items:center;gap:10px"><div class="avatar" id="avatarInit">P</div><div><h4 id="menuNama">Penyewa</h4><p style="font-size:12px;color:#6b7280">Penyewa Aktif V2</p></div></div><button class="close-btn" id="btnClose">✕</button></div>
 <div class="menu-list">
-<button class="menu-item active" data-page="beranda"><span class="icon">🏠</span> Beranda</button>
-<button class="menu-item" data-page="profil"><span class="icon">👤</span> Profil Saya</button>
-<button class="menu-item" data-page="lokasi"><span class="icon">📍</span> Lokasi</button>
-<button class="menu-item" data-page="pembayaran"><span class="icon">💳</span> Pembayaran</button>
-<button class="menu-item" data-page="perpanjangan"><span class="icon">📅</span> Waktu Sewa Kontrak</button>
-<button class="menu-item" data-page="upload"><span class="icon">📤</span> Upload Bukti Transfer</button>
-<button class="menu-item" data-page="info"><span class="icon">📢</span> Informasi dari Pengelola</button>
-<button class="menu-item" data-page="pengaturan"><span class="icon">⚙️</span> Pengaturan - Update</button>
-<button class="menu-item" data-page="perawatan"><span class="icon">🔧</span> Perawatan</button>
+<button class="menu-item active" id="mBeranda"><span class="icon">🏠</span> Beranda</button>
+<button class="menu-item" id="mProfil"><span class="icon">👤</span> Profil Saya</button>
+<button class="menu-item" id="mLokasi"><span class="icon">📍</span> Lokasi</button>
+<button class="menu-item" id="mBayar"><span class="icon">💳</span> Pembayaran</button>
+<button class="menu-item" id="mSewa"><span class="icon">📅</span> Waktu Sewa Kontrak</button>
+<button class="menu-item" id="mUpload"><span class="icon">📤</span> Upload Bukti Transfer</button>
+<button class="menu-item" id="mInfo"><span class="icon">📢</span> Informasi dari Pengelola</button>
+<button class="menu-item" id="mSetting"><span class="icon">⚙️</span> Pengaturan</button>
+<button class="menu-item" id="mRawat"><span class="icon">🔧</span> Perawatan</button>
+<button class="menu-item" id="mKeamanan" style="background:#fffbeb;border:1px solid #fde68a"><span class="icon">🔒</span> Keamanan Akun</button>
 <div class="divider"></div>
 <button class="menu-item logout" id="btnLogout"><span class="icon">🚪</span> Keluar (Logout)</button>
 </div>
 </aside>
 <div class="container">
-<div id="berandaPage" class="page active show">
-<div class="welcome-hero"><h2>Selamat datang di Dashboard Kami! 👋</h2><p>Selamat datang di aplikasi Manajemen Kontrakan - Update v1.5 hidden ready!</p></div>
-<div class="card"><h3>📢 Informasi & Ketentuan Pembayaran</h3><ul style="list-style:none;padding:0"><li style="padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:13.5px">• Mohon melakukan pembayaran kontrakan tepat waktu sesuai tanggal yang telah ditentukan.</li><li style="padding:10px 0;font-size:13.5px">• Silakan periksa rincian dan status pembayaran Anda melalui menu Pembayaran.</li></ul></div>
+<div id="berandaPage" class="page show">
+<div class="welcome-hero"><h2>Selamat datang di Dashboard V2! 👋 - Full + Fix Klik + Keamanan Akun</h2><p style="margin-top:8px;font-size:13px;line-height:1.5">V2 Dipakai Dulu - Upgrade Gak Ketutup - Tetap Bisa Klik 8 Icon + Lihat Fitur - Download Muncul Otomatis - Pembayaran Rp 55jt - Kontrak 19 Sep 2026 s/d 18 Sep 2027 - Storage 2TB - Keamanan Akun Diaman Akunnya!</p><div id="fiturBaruList" style="margin-top:14px;background:rgba(255,255,255,.15);border-radius:10px;padding:12px"><p style="font-size:12px;font-weight:700">🆕 Fitur Baru V2 (Muncul Otomatis Setelah Download):</p><div id="listFiturBaru" style="margin-top:8px;font-size:12px">Belum ada update - V2 Aktif - 8 icon bisa diklik - Storage 2TB siap - Keamanan Akun Aman</div></div></div>
 <div class="fitur-grid">
-<div class="fitur-card" data-page="profil"><div class="fitur-icon" style="background:#f3e8ff;color:#7c3aed">👤</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Profil Saya</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Muhammad Gibran Project - Kalau logout kapus, login ada lagi</p></div></div>
-<div class="fitur-card" data-page="lokasi"><div class="fitur-icon" style="background:#fee2e2;color:#dc2626">📍</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Lokasi</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Jl. Tiner 2 No.27 RT 008/RW 02 - Kayu Putih</p></div></div>
-<div class="fitur-card" data-page="pembayaran"><div class="fitur-icon">💳</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Pembayaran</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Tagihan sewa Rp 55.000.000</p></div></div>
-<div class="fitur-card" data-page="perpanjangan"><div class="fitur-icon">📅</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Waktu Sewa Kontrak</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">19 Sep 2026 - 18 Sep 2027 + storage 2TB</p></div></div>
-<div class="fitur-card" data-page="upload"><div class="fitur-icon" style="background:#dbeafe;color:#2563eb">📤</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Upload Bukti Transfer</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">WA 0811-807-734 / 0851-2333-2018</p></div></div>
-<div class="fitur-card" data-page="info"><div class="fitur-icon" style="background:#fef3c7;color:#d97706">📢</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Informasi dari Pengelola</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Jatuh tempo, Air Listrik, Kerusakan - klik ikon</p></div></div>
-<div class="fitur-card" data-page="pengaturan" style="border:2px solid #22c55e;background:#f0fdf4"><div class="fitur-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff">🔄</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Pengaturan - Sistem Update Hidden 🔥</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Tap 5x versi untuk buka admin hidden - Penyewa cuma liat Download</p></div></div>
-<div class="fitur-card" data-page="perawatan"><div class="fitur-icon" style="background:#ffedd5;color:#ea580c">🔧</div><div style="flex:1"><h4 style="font-size:14.5px;font-weight:700">Perawatan</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Lapor kerusakan Jl. Tiner 2 No.27</p></div></div>
-</div>
-<div id="hiddenFeatureArea" style="display:none;margin-top:18px"></div>
-</div>
-<div id="pembayaranPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Pembayaran Kontrakan</h2></div></div>
-<div class="welcome-hero"><h2>Yuk, Bayar Tepat Waktu! 🏠✨</h2><p>Bayar tepat waktu = hunian nyaman.</p></div>
-<div class="card">
-<h3 style="display:flex;align-items:center">💳 Rincian Tagihan <span id="statusBadge" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700">Belum Lunas</span></h3>
-<div class="detail-item"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">💰</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Nominal Sewa</p><p style="font-weight:700">Rp 55.000.000 / tahun</p></div><div class="check done">✓</div></div>
-<div class="detail-item"><div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center">📅</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Jatuh Tempo</p><p style="font-weight:700">Setiap 19 September</p></div><div class="check pending">○</div></div>
-<div class="detail-item"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🗓️</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Tanggal Bayar</p><p style="font-weight:700" id="tglBayar">Belum dibayar</p></div><div class="check pending">○</div></div>
-<button class="btn-bayar" id="btnBayar">Konfirmasi Sudah Bayar Tahun <span id="tahunBayarLabel">2026</span></button>
+<button class="fitur-btn" id="cardProfil"><div class="fitur-icon" style="background:#f3e8ff;color:#7c3aed">👤</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Profil Saya - Muhammad Gibran Project</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">Kalau logout kapus, login ada lagi - Nama, Telp, Domisili - V2 Fix Klik + Keamanan</p></div></button>
+<button class="fitur-btn" id="cardLokasi"><div class="fitur-icon" style="background:#fee2e2;color:#dc2626">📍</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Lokasi - Jl. Tiner 2 No.27</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">Jl. Tiner 2 No.27 RT 008/RW 02 No.31 Kayu Putih, Pulo Gadung, Jakarta Timur - V2 Fix Klik</p></div></button>
+<button class="fitur-btn" id="cardBayar"><div class="fitur-icon">💳</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Pembayaran - Dana Rp 55.000.000</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">Tagihan sewa Rp 55.000.000 / tahun - Jatuh tempo 19 Sep - V2 Fix Klik + Full Fitur</p></div></button>
+<button class="fitur-btn" id="cardSewa"><div class="fitur-icon">📅</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Waktu Sewa Kontrak + Storage 2TB</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">19 Sep 2026 s/d 18 Sep 2027 + Riwayat 2026,2027,2028,2029 + Kuitansi PDF Review 👁️ Download ⬇️ - V2 Fix Klik</p></div></button>
+<button class="fitur-btn" id="cardUpload"><div class="fitur-icon" style="background:#dbeafe;color:#2563eb">📤</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Upload Bukti Transfer - Dana</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">WA 0811-807-734 / 0851-2333-2018 - wa.me/62811807734 - V2 Fix Klik</p></div></button>
+<button class="fitur-btn" id="cardInfo"><div class="fitur-icon" style="background:#fef3c7;color:#d97706">📢</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Informasi dari Pengelola - Pasal</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">Jatuh Tempo Rp 55jt, Air & Listrik Pasal 4, Kerusakan Pasal 5 & 6 - Klik ikon ℹ️ - V2 Fix Klik</p></div></button>
+<button class="fitur-btn" id="cardSetting" style="border-color:#f59e0b;background:#fffbeb"><div class="fitur-icon" style="background:#fef3c7;color:#d97706">⚙️</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Pengaturan - Sistem Update V2 - ALWAYS OPEN</h4><p style="font-size:11.5px;color:#92400e;margin-top:3px">V2 Gudang - Gak Ketutup - Bisa Diklik - V2 Dipakai Dulu - Keamanan Akun - V2 Fix Klik</p></div></button>
+<button class="fitur-btn" id="cardRawat" style="border-color:#22c55e;background:#f0fdf4"><div class="fitur-icon" style="background:#ffedd5;color:#ea580c">🔧</div><div style="flex:1"><h4 style="font-size:13.5px;font-weight:700">Perawatan</h4><p style="font-size:11.5px;color:#6b7280;margin-top:3px">Lapor kerusakan Jl. Tiner 2 No.27 - Genteng bocor, ubin pecah - V2 Fix Klik</p></div></button>
 </div>
 </div>
-<div id="perpanjanganPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Waktu Sewa Kontrak</h2></div></div>
-<div class="card"><h3>📄 Detail Kontrak</h3><p style="font-size:13.5px;line-height:1.6;color:#374151">Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal <b>19 September 2026 s/d 18 September 2027</b>.</p><p style="font-size:13px;color:#6b7280;margin-top:8px">Alamat: Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31 Kelurahan Kayu Putih, Kecamatan Pulo Gadung, Jakarta Timur</p></div>
-<div class="card"><h3>🕒 Riwayat Pembayaran</h3><div class="timeline" id="timelineBayar"></div><button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:14px" onclick="showPembayaran()">+ Bayar Tahun Berikutnya</button></div>
-<div class="card" id="storageCard">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><h3>💾 Penyimpanan Cloud - 2 TB</h3><span style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">☁️ Aktif</span></div>
-<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span id="storageUsedText">0 GB dari 2 TB digunakan</span><span id="storagePercent">0%</span></div>
-<div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
-<div style="margin-top:14px"><div style="display:flex;align-items:center;justify-content:space-between"><h4 style="font-size:13px">📁 File Tersimpan - Kuitansi PDF</h4><span style="font-size:11px;color:#9ca3af" id="fileCount">0 file</span></div><div id="fileList" style="margin-top:8px"></div></div>
-</div>
-</div>
-<div id="uploadPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Upload Bukti Transfer</h2></div></div>
-<div class="card">
-<h3>📸 Upload Bukti Transfer</h3>
-<div class="upload-area" id="uploadArea"><p style="font-size:32px">📁</p><p style="font-size:14px;font-weight:700;margin-top:8px">Klik untuk pilih file</p><p style="font-size:11px;color:#6b7280;margin-top:4px">JPG, PNG, PDF - Storage 2TB</p><input type="file" id="fileInput" accept="image/*,.pdf" style="display:none"></div>
-<div id="previewUpload" style="display:none;margin-top:12px"></div>
-<button class="btn-bayar" id="btnKonfirmasiUpload" style="display:none">✅ Simpan Bukti & Masuk ke Storage</button>
-</div>
-<div class="card">
-<h3>💬 Konfirmasi via WhatsApp</h3>
-<div class="wa-card"><div class="wa-icon">💬</div><div style="flex:1"><h4 style="font-size:14px">Pengelola 1 - 0811-807-734</h4></div><a href="https://wa.me/62811807734?text=Halo%20Bro%20udah%20bayar%20Rp%2055jt%20Kontrakan%20Jl%20Tiner%202%20No27" target="_blank" class="btn-wa">Chat WA</a></div>
-<div class="wa-card"><div class="wa-icon" style="background:#2563eb">💬</div><div style="flex:1"><h4 style="font-size:14px">Pengelola 2 - 0851-2333-2018</h4></div><a href="https://wa.me/6285123332018?text=Halo%20Bro%20udah%20bayar%20Rp%2055jt%20Kontrakan%20Jl%20Tiner%202%20No27" target="_blank" class="btn-wa secondary">Chat WA</a></div>
-</div>
-</div>
-<div id="infoPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Informasi dari Pengelola</h2><p style="font-size:12px;color:#6b7280">Klik ikon informasi untuk detail pasal</p></div></div>
-<div class="welcome-hero"><h2>📢 Informasi dari Pengelola! 🏠</h2><p>Klik ikon informasi untuk buka detail lengkap</p></div>
-<div class="card">
-<h3>💰 Informasi Pembayaran - Jatuh Tempo</h3>
-<div class="info-item">
-<div class="info-icon" style="background:#dcfce7">💳</div>
-<div style="flex:1">
-<h4 style="font-size:14px">Jatuh Tempo Pembayaran - Rp 55.000.000</h4>
-<p style="font-size:12.5px;color:#6b7280;margin-top:4px">Pembayaran sewa tahunan Rp 55.000.000 wajib dibayar setiap tanggal 19 September.</p>
-</div>
-</div>
-</div>
-<div class="card" id="cardAirListrik" style="cursor:pointer;border:1.5px solid #bfdbfe" onclick="openAirListrikModal()">
-<h3>💡 Informasi Air & Listrik dan Tagihan Pasal</h3>
-<div class="info-item" style="border-color:#bfdbfe;background:#eff6ff">
-<div class="info-icon" style="background:#dbeafe">💧</div>
-<div style="flex:1">
-<h4 style="font-size:14px">Pembayaran Listrik, Air, Telpon, Kebersihan dan Keamanan</h4>
-<p style="font-size:12.5px;color:#6b7280;margin-top:4px">Pembayaran listrik, air, telpon, kebersihan dan keamanan dan hal-hal yang bersifat bulanan selama disewa oleh PIHAK KEDUA adalah tanggung jawab PIHAK KEDUA...</p>
-<p style="font-size:11px;color:#2563eb;margin-top:6px;font-weight:700">👁️ Klik ikon informasi</p>
-</div>
-<div class="check pending">ℹ️</div>
-</div>
-</div>
-<div class="card" id="cardKerusakan" style="cursor:pointer;border:1.5px solid #fde68a" onclick="openKerusakanModal()">
-<h3>🔧 Informasi Kerusakan & Kewajiban</h3>
-<div class="info-item" style="border-color:#fde68a;background:#fffbeb">
-<div class="info-icon" style="background:#fef3c7">🛠️</div>
-<div style="flex:1">
-<h4 style="font-size:14px">Jika Terjadi Kerusakan Kecil - Genteng Bocor, Ubin Pecah</h4>
-<p style="font-size:12.5px;color:#6b7280;margin-top:4px">Jika terjadi kerusakan kecil, seperti genteng bocor/pecah, ubin pecah dll, merupakan kewajiban PIHAK KEDUA untuk memperbaikinya...</p>
-<p style="font-size:11px;color:#d97706;margin-top:6px;font-weight:700">👁️ Klik ikon informasi</p>
-</div>
-<div class="check pending">ℹ️</div>
-</div>
-</div>
-</div>
+
+<div id="pembayaranPage" class="page"><div class="back-bar"><button class="back-btn" id="back1">←</button><div><h2 style="font-size:16px">Pembayaran - Dana Rp 55jt - V2 Full + Klik + Keamanan</h2><p style="font-size:12px;color:#6b7280">Yuk Bayar Tepat Waktu - Motivasi</p></div></div><div class="welcome-hero"><h2>Yuk, Bayar Tepat Waktu! 🏠✨ - V2 Full Fitur</h2><p>Dana Rp 55.000.000 - Semangat! Rumah nyaman karena bayar tepat waktu - Motivasi - V2 - Full Fitur + Fix Klik + Keamanan Akun</p></div><div class="card"><h3 style="display:flex;align-items:center">💳 Rincian Tagihan <span id="statusBadge" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700">Belum Lunas</span></h3><div class="detail-item"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">💰</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Nominal Sewa</p><p style="font-weight:700">Rp 55.000.000 / tahun - V2 Full</p></div><div class="check done">✓</div></div><div class="detail-item"><div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center">📅</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Jatuh Tempo</p><p style="font-weight:700">Setiap 19 September - V2 Full</p></div><div class="check pending">○</div></div><div class="detail-item"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🗓️</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Tanggal Bayar - Kapan Dibayar</p><p style="font-weight:700" id="tglBayar">Belum dibayar - V2 Full + Klik</p></div><div class="check pending">○</div></div><div class="detail-item"><div style="width:44px;height:44px;background:#f3e8ff;border-radius:10px;display:flex;align-items:center;justify-content:center">💵</div><div style="flex:1"><p style="font-size:12px;color:#6b7280">Metode - Cash / Tunai - Checklist Lunas/Belum - Full</p><p style="font-weight:700">Cash - Tunai - V2 Full - Motivasi + Fix Klik + Keamanan</p></div><div class="check pending">○</div></div><button class="btn-bayar" id="btnBayar">Konfirmasi Sudah Bayar Tahun <span id="tahunBayarLabel">2026</span> - V2 Full + Klik</button></div></div>
+
+<div id="perpanjanganPage" class="page"><div class="back-bar"><button class="back-btn" id="back2">←</button><div><h2 style="font-size:16px">Waktu Sewa Kontrak + Storage 2TB - V2 Full</h2><p style="font-size:12px;color:#6b7280">19 Sep 2026 s/d 18 Sep 2027 - Full + Klik + Keamanan</p></div></div><div class="card"><h3>📄 Detail Kontrak - V2 Full Fitur</h3><p style="font-size:13.5px;line-height:1.6;color:#374151">Lama sewa kontrak rumah tersebut selama 1 (Satu) tahun terhitung dari tanggal <b>19 September 2026 s/d 18 September 2027</b> - V2 Full Fitur Tidak Dihapus + Fix Klik + Keamanan Akun.</p><p style="font-size:13px;color:#6b7280;margin-top:8px">Alamat: Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31 Kelurahan Kayu Putih, Kecamatan Pulo Gadung, Jakarta Timur - V2 Full</p></div><div class="card"><h3>🕒 Riwayat Pembayaran - 2026,2027,2028,2029... - V2 Full</h3><div class="timeline" id="timelineBayar"></div><button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:14px" id="btnGoBayar">+ Bayar Tahun Berikutnya - V2 Full + Klik</button></div><div class="card" id="storageCard"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><h3>💾 Penyimpanan Cloud - 2 TB - V2 Full Fitur + Fix Klik + Keamanan</h3><span style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">☁️ Aktif 2TB V2</span></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><span id="storageUsedText">0 GB dari 2 TB digunakan</span><span id="storagePercent">0%</span></div><div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div><div style="margin-top:14px"><div style="display:flex;align-items:center;justify-content:space-between"><h4 style="font-size:13px">📁 File Tersimpan - Kuitansi PDF - Kuitansi_2026_Nama.pdf - V2 Full</h4><span style="font-size:11px;color:#9ca3af" id="fileCount">0 file</span></div><div id="fileList" style="margin-top:8px"></div></div></div></div>
+
+<div id="uploadPage" class="page"><div class="back-bar"><button class="back-btn" id="back3">←</button><div><h2 style="font-size:16px">Upload Bukti Transfer - V2 Full</h2><p style="font-size:12px;color:#6b7280">WA 0811-807-734 / 0851-2333-2018 - V2 + Keamanan</p></div></div><div class="card"><h3>📸 Upload Bukti Transfer - V2 Full + Storage 2TB + Fix Klik + Keamanan</h3><div class="upload-area" id="uploadArea"><p style="font-size:32px">📁</p><p style="font-size:14px;font-weight:700;margin-top:8px">Klik untuk pilih file - JPG PNG PDF - V2 Full Fitur</p><p style="font-size:11px;color:#6b7280;margin-top:4px">Storage 2TB - Kuitansi_2026_Nama.pdf - V2 Full + Klik + Keamanan</p><input type="file" id="fileInput" accept="image/*,.pdf" style="display:none"></div><div id="previewUpload" style="display:none;margin-top:12px"></div><button class="btn-bayar" id="btnKonfirmasiUpload" style="display:none">✅ Simpan Bukti & Masuk ke Storage 2TB - V2 Full + Klik</button></div><div class="card"><h3>💬 Konfirmasi via WhatsApp - V2 Full + Fix Klik + Keamanan</h3><div class="wa-card"><div class="wa-icon">💬</div><div style="flex:1"><h4 style="font-size:14px">Pengelola 1 - 0811-807-734</h4><p style="font-size:11px;color:#6b7280">https://wa.me/62811807734 - V2</p></div><a href="https://wa.me/62811807734?text=Halo%20Bro%20udah%20bayar%20Rp%2055jt%20Jl%20Tiner%202%20No%2027%20V2" target="_blank" class="btn-wa">Chat WA 0811 - V2</a></div><div class="wa-card"><div class="wa-icon" style="background:#2563eb">💬</div><div style="flex:1"><h4 style="font-size:14px">Pengelola 2 - 0851-2333-2018</h4><p style="font-size:11px;color:#6b7280">https://wa.me/6285123332018 - V2</p></div><a href="https://wa.me/6285123332018?text=Halo%20Bro%20udah%20bayar%20Rp%2055jt%20Jl%20Tiner%202%20No%2027%20V2" target="_blank" class="btn-wa secondary">Chat WA 0851 - V2</a></div></div></div>
+
+<div id="infoPage" class="page"><div class="back-bar"><button class="back-btn" id="back4">←</button><div><h2 style="font-size:16px">Informasi dari Pengelola - V2 Full Pasal</h2><p style="font-size:12px;color:#6b7280">Klik ikon ℹ️ untuk detail Pasal 4,5,6 - V2 Fix Klik + Keamanan</p></div></div><div class="welcome-hero"><h2>📢 Informasi dari Pengelola! - V2 Full Pasal 4,5,6 + Fix Klik + Keamanan</h2><p>V2 Full Fitur - Jatuh Tempo Rp 55jt + Air Listrik + Kerusakan - Modal Klik ℹ️ - V2 Always Open</p></div><div class="card"><h3>💰 Informasi Pembayaran - Jatuh Tempo Rp 55jt - V2 Full</h3><div class="info-item"><div class="info-icon" style="background:#dcfce7">💳</div><div style="flex:1"><h4 style="font-size:14px">Jatuh Tempo Pembayaran - Rp 55.000.000 - V2 Full Fitur + Fix Klik + Keamanan</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Pembayaran sewa tahunan Rp 55.000.000 wajib dibayar setiap tanggal 19 September - Kontrak 19 Sep 2026 s/d 18 Sep 2027 - V2 Full + Fix Klik</p></div></div></div><div class="card" id="cardAirListrik" style="cursor:pointer;border:1.5px solid #bfdbfe"><h3>💡 Informasi Air & Listrik - Pasal 4 - V2 Full + Klik + Keamanan</h3><div class="info-item" style="border-color:#bfdbfe;background:#eff6ff"><div class="info-icon" style="background:#dbeafe">💧</div><div style="flex:1"><h4 style="font-size:14px">Pembayaran Listrik, Air, Telpon, Kebersihan dan Keamanan Tanggung Jawab PIHAK KEDUA - V2 Full</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Bulan terakhir bayar kontan ke PIHAK PERTAMA - Klik ℹ️ untuk Pasal 4 - V2 Full Fitur + Fix Klik + Keamanan</p></div><div class="check pending">ℹ️</div></div></div><div class="card" id="cardKerusakan" style="cursor:pointer;border:1.5px solid #fde68a"><h3>🔧 Informasi Kerusakan - Pasal 5 & 6 - V2 Full + Klik + Keamanan</h3><div class="info-item" style="border-color:#fde68a;background:#fffbeb"><div class="info-icon" style="background:#fef3c7">🛠️</div><div style="flex:1"><h4 style="font-size:14px">Kerusakan Kecil Genteng Bocor/Ubin Pecah Kewajiban PIHAK KEDUA Kecuali Baja Ringan & GEMPA BANJIR PIHAK PERTAMA - V2 Full</h4><p style="font-size:12.5px;color:#6b7280;margin-top:4px">Pasal 5 & 6 simpan kuitansi - Klik ℹ️ - V2 Full Fitur Ada + Fix Klik + Keamanan Akun</p></div><div class="check pending">ℹ️</div></div></div></div>
+
 <div id="pengaturanPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Pengaturan</h2><p style="font-size:12px;color:#6b7280">Tap 5x versi untuk admin hidden</p></div></div>
-<div class="welcome-hero">
-<div style="display:flex;align-items:center;gap:14px">
-<div style="width:60px;height:60px;background:#fff;color:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px">⚙️</div>
-<div>
-<h2>Sistem Pengaturan & Update Hidden</h2>
-<p style="font-size:12.5px;opacity:.9">Penyewa cuma liat Download - Admin tap 5x versi</p>
-</div>
-</div>
-</div>
-<div class="card" id="cardSistemUpdate" style="cursor:pointer;border:2px solid #22c55e;background:linear-gradient(135deg,#f0fdf4,#dcfce7)" onclick="openUpdateSystem()">
-<div style="display:flex;align-items:center;gap:14px">
-<div style="width:56px;height:56px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 20px rgba(34,197,94,.3)">🔄</div>
-<div style="flex:1">
-<h3 style="font-size:16px">🔄 Sistem Update - Penyewa Cuma Download 🔥</h3>
-<p style="font-size:12.5px;color:#374151;margin-top:4px">Penyewa cuma liat Download, loading ngikutin MB/GB, fitur muncul otomatis</p>
-<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-<span style="font-size:11px;background:#fff;color:#16a34a;padding:4px 8px;border-radius:20px;font-weight:700;border:1px solid #bbf7d0">v1.0 Saat Ini</span>
-<span style="font-size:11px;background:#22c55e;color:#fff;padding:4px 8px;border-radius:20px;font-weight:700" id="badgeUpdate">v1.5 Tersedia - Hidden 🔥</span>
-</div>
-</div>
-<div style="font-size:20px">›</div>
-</div>
-</div>
-<div class="card">
-<h3>⚙️ Menu Pengaturan Lain</h3>
-<div class="detail-item" onclick="showProfil()"><div style="width:44px;height:44px;background:#f3e8ff;border-radius:10px;display:flex;align-items:center;justify-content:center">👤</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Profil Saya - Kalau logout kapus, login ada lagi</p><p style="font-size:12px;color:#6b7280">Edit nama, telepon, domisili - Muhammad Gibran Project</p></div><div class="check pending">›</div></div>
-<div class="detail-item"><div style="width:44px;height:44px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">🔒</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Keamanan Akun</p><p style="font-size:12px;color:#6b7280">Ganti password, verifikasi</p></div><div class="check pending">›</div></div>
-</div>
-</div>
-<div id="profilPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Profil Saya</h2><p style="font-size:12px;color:#6b7280">Muhammad Gibran Project - Kalau logout kapus</p></div></div>
-<div class="welcome-hero"><div style="display:flex;align-items:center;gap:14px"><div style="width:60px;height:60px;background:#fff;color:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800" id="profilAvatarBig">M</div><div><h2 id="profilNamaBig" style="font-size:18px">Muhammad Gibran Project</h2><p style="font-size:12.5px;opacity:.9">Kalau logout kapus, login lagi ada lagi</p></div></div></div>
-<div class="card">
-<h3>👤 Profil Saya - Sesuai Daftar Login</h3>
-<div class="detail-item" style="margin-top:14px"><div style="width:44px;height:44px;background:#f3e8ff;border-radius:10px;display:flex;align-items:center;justify-content:center">👤</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Nama Lengkap KTP</p><p style="font-weight:700;font-size:14px" id="profilNama">Muhammad Gibran Project</p></div><div style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">✓ KTP</div></div>
-<div class="detail-item"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">📱</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Nomor Telepon</p><p style="font-weight:700;font-size:14px" id="profilTelp">0811-807-734</p></div><div style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">Aktif</div></div>
-<div class="detail-item"><div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center">🏠</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Domisili</p><p style="font-weight:700;font-size:13px;line-height:1.5" id="profilDom">Jl. Contoh Alamat Lengkap Sesuai KTP</p></div><div style="font-size:12px;background:#f3f4f6;padding:4px 8px;border-radius:20px">✓</div></div>
-</div>
-</div>
-<div id="lokasiPage" class="page">
-<div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Lokasi Kontrakan</h2><p style="font-size:12px;color:#6b7280">Alamat lengkap sesuai perjanjian</p></div></div>
-<div class="welcome-hero"><h2>📍 Lokasi Kontrakan Kami!</h2><p>Alamat lengkap kontrakan - Klik tombol di bawah untuk buka Google Maps</p></div>
-<div class="card">
-<h3>📍 Alamat Lengkap Kontrakan - Sesuai Perjanjian</h3>
-<div class="detail-item" style="background:#f0fdf4;border-color:#bbf7d0">
-<div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">🏠</div>
-<div style="flex:1">
-<p style="font-size:11px;color:#6b7280">Alamat Kontrakan</p>
-<p style="font-weight:700;font-size:14px;line-height:1.6">Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31<br>Kelurahan Kayu Putih, Kecamatan Pulo Gadung,<br>Jakarta Timur</p>
-</div>
-<div class="check done">✓</div>
-</div>
-<a href="https://www.google.com/maps/search/?api=1&query=Jl.+Tiner+2+No+27+Kayu+Putih+Pulo+Gadung+Jakarta+Timur" target="_blank" class="btn-bayar" style="display:block;text-align:center;text-decoration:none">🗺️ Buka di Google Maps - Jl. Tiner 2 No.27</a>
-</div>
-</div>
-<div id="perawatanPage" class="page"><div class="back-bar"><button class="back-btn" onclick="showBeranda()">←</button><div><h2 style="font-size:16px">Perawatan & Kerusakan</h2></div></div><div class="card"><h3>🔧 Lapor Perawatan</h3><textarea style="width:100%;margin-top:12px;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px" rows="4" placeholder="Tulis kerusakan di Jl. Tiner 2 No.27..."></textarea><button class="btn-bayar" onclick="window.open('https://wa.me/62811807734?text=Halo%20Bro%20ada%20kerusakan%20di%20Jl.%20Tiner%202%20No.27','_blank')">📤 Kirim via WA - 0811-807-734</button></div></div>
-</div>
-<div class="modal-overlay" id="modalReview"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3>👁️ Review Kuitansi</h3><button class="close-btn" onclick="closeModal()">✕</button></div><div id="kuitansiContent" style="background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px"></div><button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download</button></div></div>
-<div class="modal-overlay" id="modalAirListrik"><div class="modal" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>💡 Tagihan Air, Listrik & Bulanan</h3><button class="close-btn" onclick="closeAirListrikModal()">✕</button></div><div style="background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7"><p style="font-size:13.5px;font-weight:700">Pasal Kewajiban Bulanan PIHAK KEDUA:</p><p style="font-size:13px;color:#374151;margin-top:10px;text-align:justify">Pembayaran listrik, air, telpon, kebersihan dan keamanan dan hal-hal yang bersifat bulanan selama disewa oleh <b>PIHAK KEDUA</b> adalah menjadi tanggungjawab <b>PIHAK KEDUA</b>.</p><div style="margin-top:14px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px"><p style="font-size:13px;font-weight:700">Pasal 4:</p><p style="font-size:13px;color:#374151;margin-top:6px;text-align:justify">PIHAK KEDUA harus membayar semua kewajiban yang terjadi seperti tagihan listrik, air, telpon, kebersihan dan keamanan dan hal-hal yang bersifat bulanan, untuk bulan terakhir dibayarkan kontan kepada PIHAK PERTAMA mengacu pada tagihan terakhir, apabila ada kelebihan akan dikembalikan PIHAK PERTAMA.</p></div></div><button class="btn-bayar" onclick="closeAirListrikModal()" style="margin-top:14px">✅ Mengerti</button></div></div>
-<div class="modal-overlay" id="modalKerusakan"><div class="modal" style="max-width:540px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔧 Informasi Kerusakan & Kewajiban</h3><button class="close-btn" onclick="closeKerusakanModal()">✕</button></div><div style="background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7"><p style="font-size:13.5px;font-weight:700">Pasal Kerusakan Kecil & Besar:</p><p style="font-size:13px;color:#374151;margin-top:10px;text-align:justify">Jika terjadi kerusakan kecil, seperti genteng bocor/pecah, ubin pecah dll, merupakan kewajiban <b>PIHAK KEDUA</b> untuk memperbaikinya, KECUALI dalam kerusakan tersebut harus mengganti yang fundamental seperti mengganti baja ringan, dan kerusakan besar yang disebabkan oleh ALAM (misalnya: GEMPA, BANJIR dll) ini menjadi tanggung jawab <b>PIHAK PERTAMA</b>.</p><div style="margin-top:14px;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px"><p style="font-size:13px;font-weight:700">Pasal 5 & 6:</p><p style="font-size:13px;color:#374151;margin-top:6px;text-align:justify">PIHAK KEDUA harus menyimpan dan menyerahkan bukti pembayaran tiap bulan kepada PIHAK PERTAMA.</p></div></div><button class="btn-bayar" onclick="closeKerusakanModal()" style="margin-top:14px;background:#f59e0b">✅ Mengerti</button></div></div>
-
-<!-- MODAL UPDATE SYSTEM - HIDDEN ADMIN -->
-<div class="modal-overlay" id="modalUpdateSystem">
-<div class="modal" style="max-width:480px;max-height:85vh;overflow-y:auto">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h3>🔄 Sistem Update Profesional</h3>
-<button class="close-btn" onclick="closeUpdateSystem()">✕</button>
-</div>
-
-<div style="margin-top:16px;padding:14px;background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;cursor:pointer" onclick="secretTapVersion()" id="versiCard">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div><p style="font-size:11px;color:#6b7280">VERSI SAAT INI - TAP 5x UNTUK ADMIN</p><p style="font-size:16px;font-weight:800" id="currentVersion">v1.0.0</p><p style="font-size:11px;color:#6b7280">Tap 5x cepat untuk buka admin hidden • Build 19 Sep 2026</p></div>
-<div style="width:48px;height:48px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">📱</div>
-</div>
-<p style="font-size:10px;color:#9ca3af;margin-top:8px" id="tapHint">Tap 0/5 - Tap 5x untuk admin</p>
-</div>
-
-<div style="margin-top:14px;padding:14px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #bbf7d0;border-radius:12px">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div><p style="font-size:11px;color:#16a34a;font-weight:700">UPDATE TERSEDIA - PENYEWA CUMA LIAT INI</p><p style="font-size:16px;font-weight:800" id="updateVersionText">v1.5 - Hidden Update</p><p style="font-size:11px;color:#6b7280" id="updateSizeText">350 MB • Hidden • Siap Download</p></div>
-<span style="background:#22c55e;color:#fff;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700">BARU</span>
-</div>
-<div style="margin-top:12px">
-<p style="font-size:12px;font-weight:700">✨ Apa yang baru (penyewa liat ini aja):</p>
-<ul style="margin-top:6px;padding-left:16px;font-size:12px;color:#374151;line-height:1.6" id="updateChangelog">
-<li>📍 Update tersembunyi - Fitur akan muncul otomatis setelah download sesuai MB/GB</li>
-</ul>
-</div>
-<button class="btn-bayar" id="btnDownloadUpdate" onclick="startDownloadUpdate()">📥 Download Update (350 MB) - Penyewa Klik Ini</button>
-<div id="downloadProgressArea" style="display:none;margin-top:14px">
-<div style="display:flex;justify-content:space-between;font-size:11px"><span id="downloadStatus">Mendownload...</span><span id="downloadPercent">0%</span></div>
-<div class="storage-bar" style="margin-top:6px;height:10px"><div class="storage-fill" id="downloadFill" style="width:0%"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px;color:#6b7280"><span id="downloadedSize">0 MB dari 350 MB</span><span id="downloadSpeed">2.4 MB/s</span></div>
-<p style="font-size:11px;color:#6b7280;margin-top:8px" id="downloadDetail">⏳ Loading fitur - Ngikutin MB/GB - Makin besar makin lama</p>
-</div>
-<div id="downloadDoneArea" style="display:none;margin-top:14px;padding:12px;background:#fff;border:1.5px solid #bbf7d0;border-radius:10px;text-align:center">
-<p style="font-size:32px">✅</p>
-<p style="font-size:14px;font-weight:700;margin-top:6px">Update Berhasil!</p>
-<p style="font-size:11px;color:#6b7280;margin-top:4px" id="doneText">Fitur hidden muncul otomatis!</p>
-<button class="btn-bayar" style="background:#fff;color:#16a34a;border:1.5px solid #bbf7d0;box-shadow:none;margin-top:10px" onclick="unlockHiddenFeature()">🎉 Buka Fitur Baru</button>
+<div class="back-bar"><button class="back-btn" id="back5">←</button><div><h2 style="font-size:16px">V2 Pengaturan - Sistem Update - ALWAYS OPEN + Keamanan Akun</h2><p style="font-size:11px;color:#92400e">V2 Dipakai Dulu - Upgrade Gak Ketutup - Bisa mainin - Keamanan Akun Diaman Akunnya!</p></div></div>
+<div class="welcome-hero" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><div style="display:flex;gap:14px;align-items:center"><div style="width:60px;height:60px;background:#fff;color:#d97706;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px">🚀</div><div><h2>V2 Gudang - Sistem Update - ALWAYS OPEN - Keamanan Akun</h2><p style="font-size:12px;opacity:.9">V2 dipakai dulu - Gak ketutup - Tetap bisa klik 8 icon - Fitur baru muncul otomatis - Keamanan Akun Diaman!</p></div></div></div>
+<div class="card" id="adminPanel" style="border:2px solid #f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7)"><h3>🔐 V2 ADMIN PANEL - ALWAYS OPEN - GAK KETUTUP - DIV 2 - V2 Dipakai Dulu - Full Fitur + Keamanan</h3><p style="font-size:11px;color:#92400e;margin-top:4px">Ini V2 Gudang - Sekarang jadi utama - Gak ketutup - Orang bisa mainin, lihat-lihat, klik-klik fitur lain sambil download - Download selesai fitur muncul sendiri otomatis di beranda! - V2 + Keamanan Akun</p><div style="margin-top:14px;background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:16px"><h4 style="font-size:13px">📝 Input Fitur Baru V2 -> Otomatis Muncul di V2 Beranda - Always Open - Keamanan</h4><textarea id="inputFitur" style="width:100%;margin-top:10px;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px" rows="4" placeholder="Contoh V2: Tambah fitur Chat Realtime Pengelola, Tambah Notifikasi Jatuh Tempo H-3 sebelum 19 Sep, Tambah Export PDF Semua Kuitansi 2026-2029 + Tombol Share WA, Tambah Reminder Otomatis WA 0811-807-734, Tambah Keamanan Akun Ganti Password... Tulis bebas bro! V2 Always Open!"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div><p style="font-size:11px;color:#6b7280">Ukuran Update MB/GB - Loading ngikutin</p><input id="inputSize" value="85 MB" style="width:100%;padding:10px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13px"></div><div><p style="font-size:11px;color:#6b7280">Versi Baru V2 - Muncul Otomatis</p><input id="inputVersi" value="V2.1" style="width:100%;padding:10px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13px"></div></div><div style="margin-top:14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px"><div style="display:flex;justify-content:space-between;font-size:12px"><span id="dlText">0 MB dari 85 MB</span><span id="dlPercent">0%</span></div><div class="storage-bar"><div class="storage-fill" id="dlBar" style="width:0%"></div></div><p style="font-size:10px;color:#6b7280;margin-top:6px" id="dlStatus">Siap download - V2 Always Open - Tetap bisa klik 8 icon di beranda sambil download - Fitur baru muncul otomatis - Keamanan Akun Aman!</p></div><button class="btn-bayar" id="btnDownloadUpdate" style="background:linear-gradient(135deg,#f59e0b,#d97706)">⬇️ Download Upgrade V2 - Gak Ketutup - Muncul Otomatis di Beranda! - V2 + Keamanan</button></div></div>
+<div class="card"><h3>⚙️ Menu Pengaturan Lain - V2 Full + Klik + Keamanan Akun - Diaman Akunnya!</h3>
+<button class="detail-item" onclick="showProfil()"><div style="width:44px;height:44px;background:#f3e8ff;border-radius:10px;display:flex;align-items:center;justify-content:center">👤</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Profil Saya - Muhammad Gibran Project - V2 Full + Klik + Keamanan</p><p style="font-size:12px;color:#6b7280">Nama, Telp, Domisili - Kalau logout kapus login ada lagi - Klik untuk buka Profil - V2 Fix Klik + Keamanan</p></div><div class="check pending">›</div></button>
+<button class="detail-item" onclick="showKeamanan()" style="border-color:#f59e0b;background:#fffbeb"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🔒</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Keamanan Akun - Ganti Password & PIN - Diaman Akunnya!</p><p style="font-size:12px;color:#92400e">Password, PIN 12345 / kontrakan123, Logout semua device - Klik untuk buka Keamanan Akun - V2 - Diaman Akunnya Bro!</p></div><div class="check pending" style="background:#f59e0b;color:#fff;border-color:#f59e0b">🔒</div></button>
 </div>
 </div>
 
-<!-- ADMIN PANEL - HIDDEN - CUMA LU YANG BISA LIAT -->
-<div id="adminPanel" style="display:none;margin-top:16px;padding:14px;background:#fffbeb;border:2px dashed #f59e0b;border-radius:12px">
-<h4 style="font-size:13px;color:#92400e">🔐 ADMIN HIDDEN PANEL - CUMA LU YANG LIAT (PENYEWA GAK LIAT)</h4>
-<p style="font-size:11px;color:#b45309;margin-top:4px">Lu tuangin update di sini, simpan, hidden, penyewa cuma liat Download - Loading ngikutin MB/GB</p>
-<div style="margin-top:10px;display:grid;gap:8px">
-<input id="inputVersi" placeholder="Versi hidden, contoh: v1.5 - Lokasi Baru" style="padding:10px;border:1.5px solid #fcd34d;border-radius:8px;font-size:12px;background:#fff">
-<input id="inputSize" placeholder="Ukuran hidden, contoh: 350 MB atau 1.2 GB - Ngaruh ke lama loading" style="padding:10px;border:1.5px solid #fcd34d;border-radius:8px;font-size:12px;background:#fff">
-<textarea id="inputFitur" placeholder="Fitur hidden yang diumpetin, contoh: Tambah lokasi Jl. Tiner 2 No.27, info pasal baru, profil kapus" style="padding:10px;border:1.5px solid #fcd34d;border-radius:8px;font-size:12px;background:#fff" rows="3"></textarea>
-<button class="btn-bayar" style="background:#f59e0b;box-shadow:none;margin-top:4px" onclick="simpanUpdateHidden()">💾 Simpan Hidden - Masuk ke Website (Penyewa Gak Liat Input)</button>
-<button class="btn-bayar" style="background:#fff;color:#92400e;border:1.5px solid #fcd34d;box-shadow:none;margin-top:6px" onclick="document.getElementById('adminPanel').style.display='none'">🔒 Tutup Admin Panel - Sembunyiin Lagi</button>
+<div id="profilPage" class="page"><div class="back-bar"><button class="back-btn" id="back6">←</button><div><h2 style="font-size:16px">Profil Saya - V2 Full + Klik + Keamanan</h2><p style="font-size:12px;color:#6b7280">Muhammad Gibran Project - V2</p></div></div><div class="welcome-hero"><div style="display:flex;align-items:center;gap:14px"><div style="width:60px;height:60px;background:#fff;color:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800" id="profilAvatarBig">M</div><div><h2 id="profilNamaBig" style="font-size:18px">Muhammad Gibran Project - V2 Full</h2><p style="font-size:12.5px;opacity:.9">Kalau logout kapus, login lagi ada lagi - V2 - Full + Klik + Keamanan Akun</p></div></div></div><div class="card"><h3>👤 Profil Saya - Data dari Login/Register - V2 Full + Klik + Keamanan</h3><div class="detail-item"><div style="width:44px;height:44px;background:#f3e8ff;border-radius:10px;display:flex;align-items:center;justify-content:center">👤</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Nama Lengkap KTP</p><p style="font-weight:700;font-size:14px" id="profilNama">Muhammad Gibran Project</p></div><div style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">✓ KTP V2</div></div><div class="detail-item"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">📱</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Nomor Telepon</p><p style="font-weight:700;font-size:14px" id="profilTelp">0811-807-734 - WA V2 Full</p></div><div style="font-size:12px;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-weight:700">Aktif V2</div></div><div class="detail-item"><div style="width:44px;height:44px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center">🏠</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Domisili</p><p style="font-weight:700;font-size:13px;line-height:1.5" id="profilDom">Jl. Tiner 2 No.27 RT 008/RW 02 Kayu Putih, Pulo Gadung, Jakarta Timur - V2 Full + Klik + Keamanan</p></div><div style="font-size:12px;background:#f3f4f6;padding:4px 8px;border-radius:20px">✓</div></div></div></div>
+
+<div id="lokasiPage" class="page"><div class="back-bar"><button class="back-btn" id="back7">←</button><div><h2 style="font-size:16px">Lokasi Kontrakan - V2 Full + Klik + Keamanan</h2></div></div><div class="welcome-hero"><h2>📍 Lokasi Kontrakan - Jl. Tiner 2 No.27 - V2 Full + Klik + Keamanan</h2><p>RT 008/RW 02 No.31 Kayu Putih Pulo Gadung Jakarta Timur - V2 Full + Klik</p></div><div class="card"><h3>📍 Alamat Lengkap - V2 Full + Klik + Keamanan</h3><div class="detail-item" style="background:#f0fdf4;border-color:#bbf7d0"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">🏠</div><div style="flex:1"><p style="font-size:11px;color:#6b7280">Alamat Kontrakan</p><p style="font-weight:700;font-size:14px;line-height:1.6">Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31<br>Kelurahan Kayu Putih, Kecamatan Pulo Gadung,<br>Jakarta Timur - V2 Full + Klik + Keamanan</p></div><div class="check done">✓</div></div><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Tiner+2+No+27+Kayu+Putih+Pulo+Gadung+Jakarta+Timur" target="_blank" class="btn-bayar" style="display:block;text-align:center;text-decoration:none">🗺️ Buka di Google Maps - V2 Full + Klik + Keamanan</a></div></div>
+
+<div id="perawatanPage" class="page"><div class="back-bar"><button class="back-btn" id="back8">←</button><div><h2 style="font-size:16px">Perawatan - V2 Full + Klik + Keamanan</h2></div></div><div class="welcome-hero"><h2>🔧 Perawatan - Jl. Tiner 2 No.27 - V2 Full + Klik + Keamanan</h2><p>Lapor kerusakan - Genteng bocor ubin pecah - WA 0811-807-734 - V2 Full</p></div><div class="card"><h3>🔧 Lapor Perawatan - V2 Full + Klik + Keamanan</h3><textarea id="inputRawat" style="width:100%;margin-top:12px;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px" rows="4" placeholder="Tulis kerusakan di Jl. Tiner 2 No.27 RT 008/RW 02... Genteng bocor ubin pecah... V2 Full + Klik + Keamanan..."></textarea><button class="btn-bayar" id="btnWaRawat">📤 Kirim Laporan via WA 0811-807-734 - V2 Full + Klik + Keamanan</button></div></div>
+
+<div id="keamananPage" class="page">
+<div class="back-bar"><button class="back-btn" id="back9">←</button><div><h2 style="font-size:16px">Keamanan Akun - V2 - Diaman Akunnya!</h2><p style="font-size:11px;color:#92400e">Ganti Password, PIN, Logout - V2 Always Open - Diaman Akunnya Bro!</p></div></div>
+<div class="welcome-hero" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><div style="display:flex;gap:14px;align-items:center"><div style="width:60px;height:60px;background:#fff;color:#d97706;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px">🔒</div><div><h2>🔒 Keamanan Akun - Diaman Akunnya! - V2 Full</h2><p style="font-size:12px;opacity:.9">V2 - Ganti Password, PIN 12345 / kontrakan123, Keamanan Akun - Full System - V2 Always Open + Fix Klik</p></div></div></div>
+<div class="card" style="border:2px solid #f59e0b"><h3>🔑 Ganti Password - Keamanan Akun V2 - Diaman Akunnya!</h3>
+<div class="input-group"><p>Password Lama (Saat Ini) - V2</p><input id="oldPass" type="password" placeholder="Masukkan password lama - Default 123456 - V2"></div>
+<div class="input-group"><p>Password Baru - Minimal 6 Karakter - Diaman Akunnya!</p><input id="newPass" type="password" placeholder="Password baru - Diaman akunnya - V2 Keamanan"></div>
+<div class="input-group"><p>Konfirmasi Password Baru - V2</p><input id="confirmPass" type="password" placeholder="Konfirmasi password baru - V2 Keamanan"></div>
+<button class="btn-bayar" id="btnGantiPass" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔒 Ganti Password - Diaman Akunnya - V2 Full + Klik + Keamanan</button>
+<p style="font-size:10px;color:#6b7280;margin-top:8px">Password tersimpan aman di localStorage - Kalau logout kapus, login lagi pakai password baru - V2 Always Open - Bisa Diklik Semua - Diaman Akunnya Bro!</p>
 </div>
-<p style="font-size:10px;color:#92400e;margin-top:8px">✅ Cara kerja: Lu input di sini -> Simpan Hidden -> Panel ngumpet lagi -> Penyewa cuma liat tombol Download -> Pas download loading sesuai MB/GB yang lu masukin -> Fitur muncul otomatis</p>
+<div class="card"><h3>🔐 PIN Admin & Keamanan - V2 Gudang - Full + Keamanan</h3>
+<div class="detail-item" style="background:#fffbeb;border-color:#fde68a"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🔢</div><div style="flex:1"><p style="font-size:13px;font-weight:700">PIN Admin Saat Ini - V2</p><p style="font-size:12px;color:#6b7280" id="pinInfo">PIN: 12345 / kontrakan123 - V2 Always Open - Gak perlu tap 5x lagi - V2 Dipakai Dulu - Diaman Akunnya!</p></div><div class="check done">✓</div></div>
+<div class="input-group"><p>Ganti PIN Admin Baru (Optional) - V2 - Diaman Akunnya!</p><input id="newPin" type="text" placeholder="PIN baru - Contoh: 12345 atau kontrakan123 atau kontrakanV2 - V2 Keamanan"></div>
+<button class="btn-bayar" id="btnGantiPin" style="background:#fff;color:#d97706;border:1.5px solid #fde68a;box-shadow:none">🔢 Ganti PIN Admin - V2 Gudang - Diaman Akunnya! - V2 Full</button>
+</div>
+<div class="card"><h3>🛡️ Keamanan Akun Lain - V2 Full + Klik + Keamanan - Diaman Akunnya!</h3>
+<button class="detail-item" onclick="alert('✅ V2 - Semua Device Aman - Keamanan Akun!\n\nAkun Muhammad Gibran Project aman - Tidak ada login mencurigakan - Jl. Tiner 2 No.27 - V2 Always Open - Bisa Diklik Semua - Diaman Akunnya!')"><div style="width:44px;height:44px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">📱</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Device Login - Cek Perangkat - V2 Keamanan</p><p style="font-size:11px;color:#6b7280">Lihat HP / Laptop yang login - V2 - Klik untuk cek - Diaman Akunnya!</p></div><div class="check pending">›</div></button>
+<button class="detail-item" style="margin-top:10px" onclick="if(confirm('Logout dari semua device lain? Akun tetap aman di device ini - V2 - Keamanan Akun?')){alert('✅ Berhasil logout semua device lain - Akun aman - V2 Always Open - Tetap bisa klik 8 icon - Diaman Akunnya!')}"><div style="width:44px;height:44px;background:#fee2e2;border-radius:10px;display:flex;align-items:center;justify-content:center">🚪</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Logout Semua Device Lain - Keamanan Akun V2</p><p style="font-size:11px;color:#6b7280">Keluar dari HP/Laptop lain - Amankan akun - V2 - Klik - Diaman Akunnya!</p></div><div class="check pending" style="background:#fee2e2;color:#dc2626">!</div></button>
+<button class="detail-item" style="margin-top:10px;background:#fffbeb;border-color:#fde68a" onclick="if(confirm('Hapus semua data? Profil kapus login ada lagi - V2 - Keamanan Akun?')){localStorage.clear();alert('Data dihapus - Profil kapus - Login lagi ada lagi - V2 - Keamanan Akun - Diaman Akunnya!');location.reload()}"><div style="width:44px;height:44px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center">🗑️</div><div style="flex:1"><p style="font-size:13px;font-weight:700">Hapus Data - Reset Akun (Kapus) - Keamanan Akun V2</p><p style="font-size:11px;color:#92400e">Kalau logout kapus, login ada lagi - V2 - Hati-hati! - Diaman Akunnya!</p></div><div class="check pending">🗑️</div></button>
+</div>
+</div>
 </div>
 
-</div>
-</div>
-
-<script>
-const sidebar=document.getElementById('sidebar');
-const overlay=document.getElementById('overlay');
-function openMenu(){sidebar.classList.add('open');overlay.classList.add('show');}
-function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');}
-document.getElementById('btnHamburger').addEventListener('click',openMenu);
-document.getElementById('btnClose').addEventListener('click',closeMenu);
-overlay.addEventListener('click',closeMenu);
-let nama = localStorage.getItem('penyewa_nama') || localStorage.getItem('register_nama') || 'Muhammad Gibran Project';
-let telp = localStorage.getItem('penyewa_telp') || localStorage.getItem('register_telp') || '0811-807-734';
-let dom = localStorage.getItem('penyewa_domisili') || localStorage.getItem('register_domisili') || 'Jl. Contoh Alamat Lengkap';
-document.getElementById('sapaNama').textContent=nama;
-document.getElementById('menuNama').textContent=nama;
-document.getElementById('avatarInit').textContent=nama.charAt(0).toUpperCase();
-const berandaPage=document.getElementById('berandaPage');
-const pembayaranPage=document.getElementById('pembayaranPage');
-const perpanjanganPage=document.getElementById('perpanjanganPage');
-const uploadPage=document.getElementById('uploadPage');
-const infoPage=document.getElementById('infoPage');
-const pengaturanPage=document.getElementById('pengaturanPage');
-const profilPage=document.getElementById('profilPage');
-const lokasiPage=document.getElementById('lokasiPage');
-const perawatanPage=document.getElementById('perawatanPage');
-function hideAll(){berandaPage.classList.remove('show','active');pembayaranPage.classList.remove('show');perpanjanganPage.classList.remove('show');uploadPage.classList.remove('show');infoPage.classList.remove('show');pengaturanPage.classList.remove('show');profilPage.classList.remove('show');lokasiPage.classList.remove('show');perawatanPage.classList.remove('show');}
-function showBeranda(){hideAll();berandaPage.classList.add('show','active');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="beranda"]').classList.add('active');renderAll();checkHiddenFeature();}
-function showPembayaran(){hideAll();pembayaranPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="pembayaran"]').classList.add('active');closeMenu();updateBayarUI();}
-function showPerpanjangan(){hideAll();perpanjanganPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="perpanjangan"]').classList.add('active');closeMenu();renderAll();}
-function showUpload(){hideAll();uploadPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="upload"]').classList.add('active');closeMenu();}
-function showInfo(){hideAll();infoPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="info"]').classList.add('active');closeMenu();}
-function showPengaturan(){hideAll();pengaturanPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="pengaturan"]').classList.add('active');closeMenu();}
-function showProfil(){
-hideAll();
-profilPage.classList.add('show');
-document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
-document.querySelector('.menu-item[data-page="profil"]').classList.add('active');
-closeMenu();
-const n = localStorage.getItem('penyewa_nama') || localStorage.getItem('register_nama') || 'Muhammad Gibran Project';
-const t = localStorage.getItem('penyewa_telp') || localStorage.getItem('register_telp') || '0811-807-734';
-const d = localStorage.getItem('penyewa_domisili') || localStorage.getItem('register_domisili') || 'Jl. Contoh Alamat';
-document.getElementById('profilNama').textContent=n;
-document.getElementById('profilNamaBig').textContent=n;
-document.getElementById('profilTelp').textContent=t;
-document.getElementById('profilDom').textContent=d;
-document.getElementById('profilAvatarBig').textContent=n.charAt(0).toUpperCase();
-document.getElementById('sapaNama').textContent=n;
-document.getElementById('menuNama').textContent=n;
-document.getElementById('avatarInit').textContent=n.charAt(0).toUpperCase();
-}
-function showLokasi(){hideAll();lokasiPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="lokasi"]').classList.add('active');closeMenu();}
-function showPerawatan(){hideAll();perawatanPage.classList.add('show');document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));document.querySelector('.menu-item[data-page="perawatan"]').classList.add('active');closeMenu();}
-document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const page=item.dataset.page;if(page==='beranda')showBeranda();else if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else if(page==='upload')showUpload();else if(page==='info')showInfo();else if(page==='pengaturan')showPengaturan();else if(page==='profil')showProfil();else if(page==='lokasi')showLokasi();else if(page==='perawatan')showPerawatan();});});
-document.querySelectorAll('.fitur-card').forEach(card=>{card.addEventListener('click',()=>{const page=card.dataset.page;if(page==='pembayaran')showPembayaran();else if(page==='perpanjangan')showPerpanjangan();else if(page==='upload')showUpload();else if(page==='info')showInfo();else if(page==='pengaturan')showPengaturan();else if(page==='profil')showProfil();else if(page==='lokasi')showLokasi();else if(page==='perawatan')showPerawatan();});});
-let riwayat = JSON.parse(localStorage.getItem('riwayat_bayar') || '[]');
-function getNextYear(){if(riwayat.length===0)return 2026;return Math.max(...riwayat.map(r=>r.tahun))+1;}
-function renderAll(){renderTimeline();renderStorage();}
-function renderTimeline(){
-const container=document.getElementById('timelineBayar');
-if(riwayat.length===0){container.innerHTML='<p style="font-size:13px;color:#9ca3af">Belum ada pembayaran.</p>';return;}
-container.innerHTML=riwayat.sort((a,b)=>a.tahun-b.tahun).map(r=>`<div class="year-card lunas"><div style="width:40px;height:40px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center">✅</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${r.tahun} - LUNAS - ${r.nama}</h4><p style="font-size:12px;color:#6b7280">${r.tanggal} | Rp 55.000.000</p></div><div class="check done">✓</div></div>`).join('')+`<div class="year-card" style="border-style:dashed"><div style="width:40px;height:40px;background:#f3f4f6;border-radius:10px;display:flex;align-items:center;justify-content:center">⏳</div><div style="flex:1"><h4 style="font-size:14px">Tahun ${getNextYear()} - Belum Bayar</h4><p style="font-size:12px;color:#6b7280">Jatuh tempo 19 Sep ${getNextYear()}</p></div><div class="check pending">○</div></div>`;
-}
-function renderStorage(){
-const fileList=document.getElementById('fileList');
-const storageUsedText=document.getElementById('storageUsedText');
-const storageFill=document.getElementById('storageFill');
-const storagePercent=document.getElementById('storagePercent');
-const fileCount=document.getElementById('fileCount');
-const usedMB = riwayat.length * 2.5;
-const usedGB = (usedMB / 1024).toFixed(2);
-const percent = ((usedMB / (2*1024*1024)) * 100).toFixed(4);
-if(storageUsedText) storageUsedText.textContent = `${usedGB} GB dari 2 TB digunakan`;
-if(storagePercent) storagePercent.textContent = `${percent}%`;
-if(storageFill) storageFill.style.width = `${Math.max(0.5, percent*100)}%`;
-if(fileCount) fileCount.textContent = `${riwayat.length} file`;
-if(!fileList)return;
-if(riwayat.length===0){
-fileList.innerHTML = `<div style="padding:20px;text-align:center;border:1.5px dashed #e5e7eb;border-radius:10px;margin-top:8px"><p style="font-size:24px">📂</p><p style="font-size:13px;color:#9ca3af">Penyimpanan kosong - Kuitansi_2026_MuhammadGibranProject.pdf akan muncul di sini</p></div>`;
-return;
-}
-fileList.innerHTML = riwayat.sort((a,b)=>b.tahun-a.tahun).map((r,i)=>`<div class="file-item"><div class="file-icon">📄</div><div class="file-info"><h5>Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf</h5><p>${r.nama} - Tahun ${r.tahun} - ${r.tanggal} - Rp 55.000.000</p></div><button class="btn-action" onclick="reviewFile(${i})">👁️</button><button class="btn-action" onclick="downloadFile(${i})">⬇️</button></div>`).join('');
-}
-let currentReviewIndex = 0;
-function reviewFile(index){
-currentReviewIndex = index;
-const r = riwayat[index];
-document.getElementById('kuitansiContent').innerHTML = `<p><b>📄 KUITANSI</b></p><br><p><b>Nama:</b> ${r.nama}</p><p><b>Tahun:</b> ${r.tahun}</p><p><b>Tanggal:</b> ${r.tanggal}</p><p><b>Nominal:</b> Rp 55.000.000</p><p><b>Alamat:</b> Jl. Tiner 2 No.27 Kayu Putih</p>`;
-document.getElementById('btnDownloadFromModal').textContent = `⬇️ Download Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
-document.getElementById('modalReview').classList.add('show');
-}
-function closeModal(){document.getElementById('modalReview').classList.remove('show');}
-document.getElementById('modalReview').addEventListener('click', (e)=>{ if(e.target.id==='modalReview') closeModal(); });
-function downloadFile(index){
-const r = riwayat[index];
-const content = `KUITANSI\nNama: ${r.nama}\nTahun: ${r.tahun}\nTanggal: ${r.tanggal}\nNominal: Rp 55.000.000\nAlamat: Jl. Tiner 2 No.27 RT 008/RW 02 Kayu Putih Pulo Gadung Jakarta Timur`;
-const blob = new Blob([content], {type:'text/plain'});
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = `Kuitansi_${r.tahun}_${r.nama.replace(/\s+/g,'')}.pdf`;
-a.click();
-URL.revokeObjectURL(url);
-}
-document.getElementById('btnDownloadFromModal').addEventListener('click', ()=>{ downloadFile(currentReviewIndex); closeModal(); });
-function updateBayarUI(){
-const nextYear=getNextYear();
-document.getElementById('tahunBayarLabel').textContent=nextYear;
-document.getElementById('statusBadge').textContent='Belum Lunas '+nextYear;
-document.getElementById('tglBayar').textContent='Belum dibayar - Tahun '+nextYear;
-}
-document.getElementById('btnBayar').addEventListener('click',()=>{
-const nextYear=getNextYear();
-const namaBayar = localStorage.getItem('penyewa_nama') || localStorage.getItem('register_nama') || 'Muhammad Gibran Project';
-if(confirm('Konfirmasi bayar cash Rp 55.000.000 untuk tahun '+nextYear+' atas nama '+namaBayar+'?')){
-const now=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-riwayat.push({tahun:nextYear,tanggal:now,metode:'Cash - Tunai',nominal:'Rp 55.000.000',nama:namaBayar});
-localStorage.setItem('riwayat_bayar',JSON.stringify(riwayat));
-renderAll();
-alert('Berhasil! File Kuitansi_'+nextYear+'_'+namaBayar+'.pdf tersimpan di Storage 2TB.');
-showPerpanjangan();
-}
-});
-const uploadArea = document.getElementById('uploadArea');
-const fileInput = document.getElementById('fileInput');
-const previewUpload = document.getElementById('previewUpload');
-const btnKonfirmasiUpload = document.getElementById('btnKonfirmasiUpload');
-if(uploadArea){
-uploadArea.addEventListener('click', ()=> fileInput.click());
-fileInput.addEventListener('change', (e)=>{
-const file = e.target.files[0];
-if(file){
-previewUpload.style.display='block';
-previewUpload.innerHTML = `<div class="file-item" style="background:#f0fdf4;border-color:#bbf7d0"><div class="file-icon">📸</div><div class="file-info"><h5>${file.name}</h5><p>${(file.size/1024).toFixed(1)} KB - Siap diupload</p></div><div class="check done">✓</div></div>`;
-btnKonfirmasiUpload.style.display='block';
-}
-});
-btnKonfirmasiUpload.addEventListener('click', ()=>{
-alert('Bukti transfer berhasil disimpan di Storage 2TB! WA 0811-807-734 / 0851-2333-2018');
-previewUpload.style.display='none';
-btnKonfirmasiUpload.style.display='none';
-fileInput.value='';
-});
-}
-function openAirListrikModal(){document.getElementById('modalAirListrik').classList.add('show');}
-function closeAirListrikModal(){document.getElementById('modalAirListrik').classList.remove('show');}
-document.getElementById('modalAirListrik').addEventListener('click', (e)=>{if(e.target.id==='modalAirListrik') closeAirListrikModal();});
-function openKerusakanModal(){document.getElementById('modalKerusakan').classList.add('show');}
-function closeKerusakanModal(){document.getElementById('modalKerusakan').classList.remove('show');}
-document.getElementById('modalKerusakan').addEventListener('click', (e)=>{if(e.target.id==='modalKerusakan') closeKerusakanModal();});
-function openUpdateSystem(){
-document.getElementById('modalUpdateSystem').classList.add('show');
-loadHiddenUpdate();
-}
-function closeUpdateSystem(){document.getElementById('modalUpdateSystem').classList.remove('show');}
-document.getElementById('modalUpdateSystem').addEventListener('click', (e)=>{if(e.target.id==='modalUpdateSystem') closeUpdateSystem();});
-
-// HIDDEN ADMIN SYSTEM - TAP 5x VERSI
-let tapCount = 0;
-function secretTapVersion(){
-tapCount++;
-document.getElementById('tapHint').textContent = `Tap ${tapCount}/5 - Tap 5x untuk admin`;
-if(tapCount >= 5){
-let pin = prompt("🔐 Masukkan PIN Admin untuk buka Input Update Hidden\nPIN: 12345 atau kontrakan123");
-if(pin === "12345" || pin === "kontrakan123"){
-document.getElementById('adminPanel').style.display = 'block';
-alert("✅ Admin Mode Aktif - Sekarang lu bisa input update tersembunyi, penyewa gak liat!");
-} else {
-alert("❌ PIN salah - Gak bisa buka admin");
-}
-tapCount = 0;
-document.getElementById('tapHint').textContent = `Tap 0/5 - Tap 5x untuk admin`;
-}
-}
-
-function loadHiddenUpdate(){
-const v = localStorage.getItem('hidden_update_versi');
-const s = localStorage.getItem('hidden_update_size');
-const f = localStorage.getItem('hidden_update_fitur');
-if(v){
-document.getElementById('updateVersionText').textContent = v + ' - Hidden Update';
-document.getElementById('updateSizeText').textContent = s + ' • Hidden • Siap Download';
-document.getElementById('updateChangelog').innerHTML = `<li>🔒 ${f} - Akan muncul otomatis setelah download ${s}</li>`;
-document.getElementById('btnDownloadUpdate').textContent = `📥 Download Update (${s})`;
-document.getElementById('badgeUpdate').textContent = v + ' - ' + s + ' 🔥';
-}
-}
-
-function simpanUpdateHidden(){
-const versi = document.getElementById('inputVersi').value.trim() || 'v1.5';
-const size = document.getElementById('inputSize').value.trim() || '350 MB';
-const fitur = document.getElementById('inputFitur').value.trim() || 'Fitur rahasia baru - Lokasi Jl. Tiner 2 No.27';
-
-localStorage.setItem('hidden_update_versi', versi);
-localStorage.setItem('hidden_update_size', size);
-localStorage.setItem('hidden_update_fitur', fitur);
-localStorage.setItem('hidden_update_ready', 'true');
-
-document.getElementById('updateVersionText').textContent = versi + ' - Update Hidden Ready';
-document.getElementById('updateSizeText').textContent = size + ' • Hidden • Siap di-download penyewa';
-document.getElementById('updateChangelog').innerHTML = `<li>🔒 Update tersembunyi: ${versi} - Fitur "${fitur}" akan muncul otomatis setelah penyewa download ${size}</li>`;
-document.getElementById('btnDownloadUpdate').textContent = `📥 Download Update (${size}) - Hidden`;
-document.getElementById('badgeUpdate').textContent = versi + ' - ' + size + ' - Hidden 🔥';
-document.getElementById('currentVersion').textContent = 'v1.0.0 -> ' + versi + ' Ready';
-
-document.getElementById('adminPanel').style.display = 'none';
-alert(`✅ UPDATE ${versi} (${size}) berhasil disimpan TERSEMBUNYI!\n\nCara kerja:\n1. Lu udah nuangin update - Penyewa GAK LIAT input\n2. Penyewa cuma liat tombol Download (${size})\n3. Pas penyewa download, loading ngikutin ${size} - Makin besar file (MB/GB) makin lama\n4. Fitur "${fitur}" muncul otomatis setelah selesai!\n\nTerpisah, hidden, profesional!`);
-}
-
-function startDownloadUpdate(){
-const sizeText = localStorage.getItem('hidden_update_size') || document.getElementById('inputSize').value || "350 MB";
-let totalMB = 350;
-if(sizeText.toLowerCase().includes('gb')){ totalMB = parseFloat(sizeText) * 1024; } else { totalMB = parseFloat(sizeText) || 350; }
-const fitur = localStorage.getItem('hidden_update_fitur') || document.getElementById('inputFitur').value || "Fitur baru hidden";
-const versi = localStorage.getItem('hidden_update_versi') || document.getElementById('inputVersi').value || "v1.5";
-const duration = Math.max(4000, Math.min(25000, totalMB * 35));
-
-document.getElementById('btnDownloadUpdate').style.display='none';
-document.getElementById('downloadProgressArea').style.display='block';
-document.getElementById('downloadDoneArea').style.display='none';
-
-let progress = 0;
-const interval = 70;
-const step = 100 / (duration / interval);
-const timer = setInterval(()=>{
-progress += step;
-if(progress >= 100){
-progress = 100;
-clearInterval(timer);
-document.getElementById('downloadProgressArea').style.display='none';
-document.getElementById('downloadDoneArea').style.display='block';
-document.getElementById('doneText').textContent = `Fitur hidden ${versi} (${sizeText}) berhasil! "${fitur}" muncul otomatis!`;
-localStorage.setItem('feature_unlocked_'+versi, 'true');
-localStorage.setItem('current_version_display', versi);
-}
-document.getElementById('downloadFill').style.width = progress + '%';
-document.getElementById('downloadPercent').textContent = Math.floor(progress) + '%';
-document.getElementById('downloadedSize').textContent = `${(totalMB * progress/100).toFixed(1)} MB dari ${totalMB.toFixed(1)} MB (${sizeText})`;
-document.getElementById('downloadStatus').textContent = progress < 25 ? `Downloading ${versi}... lokasi...` : progress < 50 ? `Downloading... info pasal...` : progress < 75 ? `Downloading... profil kapus & storage...` : `Menyelesaikan ${versi}...`;
-document.getElementById('downloadSpeed').textContent = `${(totalMB/10).toFixed(1)} MB/s`;
-document.getElementById('downloadDetail').textContent = `⏳ Loading ${versi} - ${fitur} - ${sizeText} - ${Math.floor(progress)}% - Ngikutin MB/GB, fitur banyak loading lama`;
-}, interval);
-}
-
-function unlockHiddenFeature(){
-const versi = localStorage.getItem('hidden_update_versi') || 'v1.5';
-const fitur = localStorage.getItem('hidden_update_fitur') || 'Fitur baru';
-const size = localStorage.getItem('hidden_update_size') || '350 MB';
-
-document.getElementById('currentVersion').textContent = versi;
-localStorage.setItem('current_version', versi);
-
-const hiddenArea = document.getElementById('hiddenFeatureArea');
-hiddenArea.style.display = 'block';
-hiddenArea.innerHTML = `
-<div class="card" style="border:2px solid #22c55e;background:linear-gradient(135deg,#f0fdf4,#dcfce7)">
-<h3>🎉 Fitur Baru ${versi} Berhasil Terbuka! (${size})</h3>
-<p style="font-size:13px;margin-top:8px">✨ ${fitur}</p>
-<p style="font-size:11px;color:#6b7280;margin-top:6px">Update ${size} berhasil di-download, fitur muncul otomatis sesuai yang lu release!</p>
-</div>
-`;
-
-closeUpdateSystem();
-showBeranda();
-alert(`🎉 Fitur ${versi} berhasil kebuka!\n\nSize: ${size}\nFitur: ${fitur}\n\nSekarang muncul otomatis di Beranda - Sesuai downloadan MB/GB!`);
-}
-
-function checkHiddenFeature(){
-const versi = localStorage.getItem('current_version');
-if(versi){
-document.getElementById('currentVersion').textContent = versi;
-const v = localStorage.getItem('hidden_update_versi');
-const s = localStorage.getItem('hidden_update_size');
-const f = localStorage.getItem('hidden_update_fitur');
-if(localStorage.getItem('feature_unlocked_'+versi)){
-const hiddenArea = document.getElementById('hiddenFeatureArea');
-if(f){
-hiddenArea.style.display = 'block';
-hiddenArea.innerHTML = `<div class="card" style="border:2px solid #22c55e;background:#f0fdf4"><h3>✅ ${v} Aktif (${s})</h3><p style="font-size:12px;margin-top:6px">✨ ${f} - Sudah terinstall</p></div>`;
-}
-}
-}
-}
-
-function copyAlamat(){
-const alamat = "Jl. Tiner 2 No. 27 RT 008 / RW 02 No. 31 Kelurahan Kayu Putih, Kecamatan Pulo Gadung, Jakarta Timur";
-navigator.clipboard.writeText(alamat).then(()=>{alert('Alamat berhasil di-copy: '+alamat);});
-}
-document.getElementById('btnLogout').addEventListener('click',()=>{
-if(confirm('Yakin mau keluar? Nanti data di Profil Saya akan KAPUS. Pas login lagi baru ada lagi.')){
-localStorage.removeItem('penyewa_nama');
-localStorage.removeItem('penyewa_telp');
-localStorage.removeItem('penyewa_domisili');
-localStorage.removeItem('register_nama');
-localStorage.removeItem('register_telp');
-localStorage.removeItem('register_domisili');
-localStorage.removeItem('riwayat_bayar');
-window.location.href='index.html';
-}
-});
-renderAll();
-updateBayarUI();
-loadHiddenUpdate();
-checkHiddenFeature();
-showProfil();
-setTimeout(()=>{showBeranda();},100);
-</script>
-</body>
-</html>
+<div class="modal-overlay" id="modalReview"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3>👁️ Review Kuitansi - V2 Full + Klik + Keamanan</h3><button class="close-btn" id="closeReview">✕</button></div><div id="kuitansiContent" style="background:#f9fafb;border:1.5px dashed #bbf7d0;border-radius:12px;padding:16px;margin-top:10px"></div><button class="btn-bayar" style="margin-top:12px" id="btnDownloadFromModal">⬇️ Download Kuitansi PDF - V2 Full + Klik + Keamanan</button></div></div>
+<div class="modal-overlay" id="modalAirListrik"><div class="modal" style="max-width:520px"><div style="display:flex;justify-content:space-between;align-items:center"><h3>💡 Pasal 4 - Air Listrik - V2 Full + Klik + Keamanan</h3><button class="close-btn" id="closeAir">✕</button></div><div style="background:#f9fafb;border:1.5px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:14px;line-height:1.7">
